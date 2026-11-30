@@ -19,7 +19,7 @@
       "_version": 1,
       "title": "account-recovery-header-bg-silver-2x.jpg"
     },
-    "progress_header_title": "Activision Account Recovery Request",
+    "progress_header_title": "Request to Recover a Hacked Activision Account",
     "progress_header_back_button": "Back",
     "progress_header_start_text": "Start",
     "progress_header_end_text": "Finish",
@@ -44,11 +44,11 @@
     "steam_login_button_text": "LOG IN WITH STEAM",
     "battle_net_login_button_text": "LOG IN WITH BATTLE.NET",
     "no_linked_accounts_button_text": "I DON'T HAVE ANY ACCOUNTS LINKED",
-    "ubisoft_login_button_text": "",
-    "nintendo_login_button_text": ""
+    "ubisoft_login_button_text": "LOG IN WITH UBISOFT",
+    "nintendo_login_button_text": "LOG IN WITH NINTENDO"
   },
   "step3_account_confirmed": {
-    "step_3_account_confirmed_content": "It is very important to us that all players safeguard their Activision accounts. If your Activision account was hacked and you need help recovering it, please use the questions and steps to provide your account details and submit an account recovery request. If your request is valid, we will work to get you back to playing with your original progress, stats, and content as quickly as possible.\n\nRequests can take up to 24 hours to process. You’ll be notified via email when your request is complete.",
+    "step_3_account_confirmed_content": "<p>It is very important to us that all players safeguard their Activision accounts. If your Activision account was hacked and you need help recovering it, please use the questions and steps to provide your account details and submit an account recovery request. If your request is valid, we will work to get you back to playing with your original progress, stats, and content as quickly as possible.</p><p>&nbsp;Requests can take up to 24 hours to process. You’ll be notified via email when your request is complete.</p>",
     "warning_content": "ATTENTION: This form is for recovering hacked Activision accounts only. If you're having account linking or unlinking issues, please go to Managing Your Activision Account. For issues that aren't related to account recovery, please visit Support Options.",
     "confirm_account_button_yes": "YES",
     "confirm_account_button_no": "NO"
@@ -166,7 +166,291 @@
   "created_by": "csf2680ef3dc02682b",
   "updated_by": "csf2680ef3dc02682b",
   "created_at": "2026-11-18T10:47:58.698Z",
-  "updated_at": "2026-11-18T12:16:25.029Z",
-  "_version": 27,
-  "_in_progress": false
+  "updated_at": "2026-11-30T02:36:57.299Z",
+  "_version": 63,
+  "_in_progress": false,
+  "assets": {
+    "shield_icon": {
+      "uid": "bltbff630f7e65d1576",
+      "created_at": "2026-11-20T13:11:27.488Z",
+      "updated_at": "2026-11-20T13:11:27.488Z",
+      "created_by": "csf2680ef3dc02682b",
+      "updated_by": "csf2680ef3dc02682b",
+      "content_type": "image/svg+xml",
+      "file_size": "1002",
+      "tags": [],
+      "filename": "shield_icon.svg",
+      "url": "https://eu-images.contentstack.com/v3/assets/blt46eacf701554951d/bltbff630f7e65d1576/6b0046ff87e32a0f80655003/shield_icon.svg",
+      "ACL": [],
+      "is_dir": false,
+      "parent_uid": null,
+      "_version": 1,
+      "title": "shield_icon.svg"
+    },
+    "feather_alert_circle_icon": {
+      "uid": "blt21e09b2e9dd93f76",
+      "created_at": "2026-11-21T09:33:57.798Z",
+      "updated_at": "2026-11-24T16:40:00.710Z",
+      "created_by": "csf2680ef3dc02682b",
+      "updated_by": "csf2680ef3dc02682b",
+      "content_type": "image/jpeg",
+      "file_size": "1810",
+      "tags": [],
+      "filename": "feather-alert-circle-icon.jpeg",
+      "url": "https://eu-images.contentstack.com/v3/assets/blt46eacf701554951d/blt21e09b2e9dd93f76/6b01668056870f76fa68ae1a/feather-alert-circle-icon.jpeg",
+      "ACL": [],
+      "is_dir": false,
+      "parent_uid": "blt5c9927c8731e663b",
+      "_version": 3,
+      "title": "feather-alert-circle-icon.jpeg",
+      "description": ""
+    },
+    "arrow_right": {
+      "uid": "bltf3541115297c40fa",
+      "created_at": "2026-11-26T11:55:53.617Z",
+      "updated_at": "2026-11-27T09:53:51.169Z",
+      "created_by": "csf2680ef3dc02682b",
+      "updated_by": "csf2680ef3dc02682b",
+      "content_type": "image/svg+xml",
+      "file_size": "508",
+      "tags": [],
+      "filename": "arrow-right.svg",
+      "url": "https://eu-images.contentstack.com/v3/assets/blt46eacf701554951d/bltf3541115297c40fa/6b081e4997a5b8061f895e57/arrow-right.svg",
+      "ACL": [],
+      "is_dir": false,
+      "parent_uid": "blt5c9927c8731e663b",
+      "_version": 1,
+      "title": "arrow-right.svg"
+    },
+    "atvibiglogo": {
+      "uid": "blt1d1a9f9cdfcdeb3d",
+      "created_at": "2026-11-26T11:56:37.538Z",
+      "updated_at": "2026-11-26T11:56:37.538Z",
+      "created_by": "csf2680ef3dc02682b",
+      "updated_by": "csf2680ef3dc02682b",
+      "content_type": "image/png",
+      "file_size": "6943",
+      "tags": [],
+      "filename": "atviBigLogo.png",
+      "url": "https://eu-images.contentstack.com/v3/assets/blt46eacf701554951d/blt1d1a9f9cdfcdeb3d/6b081e75a1bdf134d08f355f/atviBigLogo.png",
+      "ACL": [],
+      "is_dir": false,
+      "parent_uid": "blt5c9927c8731e663b",
+      "_version": 1,
+      "title": "atviBigLogo.png"
+    },
+    "atvilogo": {
+      "uid": "bltced40e6df37c19c2",
+      "created_at": "2026-11-26T11:55:21.554Z",
+      "updated_at": "2026-11-26T11:55:21.554Z",
+      "created_by": "csf2680ef3dc02682b",
+      "updated_by": "csf2680ef3dc02682b",
+      "content_type": "image/svg+xml",
+      "file_size": "322",
+      "tags": [],
+      "filename": "atviLogo.svg",
+      "url": "https://eu-images.contentstack.com/v3/assets/blt46eacf701554951d/bltced40e6df37c19c2/6b081e2955c9f9cdfd6c5f74/atviLogo.svg",
+      "ACL": [],
+      "is_dir": false,
+      "parent_uid": "blt5c9927c8731e663b",
+      "_version": 1,
+      "title": "atviLogo.svg"
+    },
+    "battlelogo": {
+      "uid": "bltbe4a13af770eb569",
+      "created_at": "2026-11-30T02:25:39.954Z",
+      "updated_at": "2026-11-30T02:25:39.954Z",
+      "created_by": "csf2680ef3dc02682b",
+      "updated_by": "csf2680ef3dc02682b",
+      "content_type": "image/svg+xml",
+      "file_size": "1315",
+      "tags": [],
+      "filename": "battleLogo.svg",
+      "url": "https://eu-images.contentstack.com/v3/assets/blt46eacf701554951d/bltbe4a13af770eb569/6b0cdea3de1f62c0fa16a82f/battleLogo.svg",
+      "ACL": [],
+      "is_dir": false,
+      "parent_uid": "blt5c9927c8731e663b",
+      "_version": 1,
+      "title": "battleLogo.svg"
+    },
+    "psn": {
+      "uid": "blt153d9878525613e2",
+      "created_at": "2026-11-30T02:29:42.333Z",
+      "updated_at": "2026-11-30T02:29:42.333Z",
+      "created_by": "csf2680ef3dc02682b",
+      "updated_by": "csf2680ef3dc02682b",
+      "content_type": "image/svg+xml",
+      "file_size": "1668",
+      "tags": [],
+      "filename": "psnLogo.svg",
+      "url": "https://eu-images.contentstack.com/v3/assets/blt46eacf701554951d/blt153d9878525613e2/6b0cdf96d2c3f82f03da94ed/psnLogo.svg",
+      "ACL": [],
+      "is_dir": false,
+      "parent_uid": "blt5c9927c8731e663b",
+      "_version": 1,
+      "title": "psnLogo.svg"
+    },
+    "steam": {
+      "uid": "blt3c23aa6835b2ee60",
+      "created_at": "2026-11-30T02:27:50.600Z",
+      "updated_at": "2026-11-30T02:27:50.600Z",
+      "created_by": "csf2680ef3dc02682b",
+      "updated_by": "csf2680ef3dc02682b",
+      "content_type": "image/svg+xml",
+      "file_size": "907",
+      "tags": [],
+      "filename": "steamLogo.svg",
+      "url": "https://eu-images.contentstack.com/v3/assets/blt46eacf701554951d/blt3c23aa6835b2ee60/6b0cdf264adb4d1478bea03c/steamLogo.svg",
+      "ACL": [],
+      "is_dir": false,
+      "parent_uid": "blt5c9927c8731e663b",
+      "_version": 1,
+      "title": "steamLogo.svg"
+    },
+    "switchlogo": {
+      "uid": "blt6f3db567d06d9878",
+      "created_at": "2026-11-30T02:27:38.364Z",
+      "updated_at": "2026-11-30T02:27:38.364Z",
+      "created_by": "csf2680ef3dc02682b",
+      "updated_by": "csf2680ef3dc02682b",
+      "content_type": "image/svg+xml",
+      "file_size": "12761",
+      "tags": [],
+      "filename": "switchLogo.svg",
+      "url": "https://eu-images.contentstack.com/v3/assets/blt46eacf701554951d/blt6f3db567d06d9878/6b0cdf1afa9b83acb2ebf58c/switchLogo.svg",
+      "ACL": [],
+      "is_dir": false,
+      "parent_uid": "blt5c9927c8731e663b",
+      "_version": 1,
+      "title": "switchLogo.svg"
+    },
+    "ubisoft": {
+      "uid": "blta8243dee88769fbf",
+      "created_at": "2026-11-30T02:30:40.778Z",
+      "updated_at": "2026-11-30T02:30:40.778Z",
+      "created_by": "csf2680ef3dc02682b",
+      "updated_by": "csf2680ef3dc02682b",
+      "content_type": "image/jpeg",
+      "file_size": "22274",
+      "tags": [],
+      "filename": "ubisoft.jpeg",
+      "url": "https://eu-images.contentstack.com/v3/assets/blt46eacf701554951d/blta8243dee88769fbf/6b0cdfd0d60f221654068271/ubisoft.jpeg",
+      "ACL": [],
+      "is_dir": false,
+      "parent_uid": "blt5c9927c8731e663b",
+      "_version": 1,
+      "title": "ubisoft.jpeg"
+    },
+    "xbox": {
+      "uid": "bltef05ebe42f53faf1",
+      "created_at": "2026-11-30T02:27:26.265Z",
+      "updated_at": "2026-11-30T02:27:26.265Z",
+      "created_by": "csf2680ef3dc02682b",
+      "updated_by": "csf2680ef3dc02682b",
+      "content_type": "image/svg+xml",
+      "file_size": "1719",
+      "tags": [],
+      "filename": "xboxLogo.svg",
+      "url": "https://eu-images.contentstack.com/v3/assets/blt46eacf701554951d/bltef05ebe42f53faf1/6b0cdf0eb1f7181aa1f0b70f/xboxLogo.svg",
+      "ACL": [],
+      "is_dir": false,
+      "parent_uid": "blt5c9927c8731e663b",
+      "_version": 1,
+      "title": "xboxLogo.svg"
+    }
+  },
+  "self_service_paths": {
+    "account_compromised_action": {
+      "title": "MY ACCOUNT WAS HACKED",
+      "href": ""
+    },
+    "different_account_action": {
+      "title": "I HAVE A DIFFERENT ISSUE WITH MY ACCOUNT",
+      "href": ""
+    },
+    "info": "<p>Before we can help you with your hacked Activision account, please select <strong>My account was hacked</strong> below. From there, we will ask you to provide additional details to help us recover your hacked Activision account.</p><p>If your Activision account <strong>was not hacked</strong>, please select <strong>I have a different issue with my account</strong> so we can direct you to the best place to get help.</p><p><strong>Requests not related to hacked Activision accounts will be closed.</strong></p>",
+    "title": "My Activision account was hacked.",
+    "warning_icon": {
+      "uid": "blt21e09b2e9dd93f76",
+      "created_at": "2026-11-21T09:33:57.798Z",
+      "updated_at": "2026-11-24T16:40:00.710Z",
+      "created_by": "csf2680ef3dc02682b",
+      "updated_by": "csf2680ef3dc02682b",
+      "content_type": "image/jpeg",
+      "file_size": "1810",
+      "tags": [],
+      "filename": "feather-alert-circle-icon.jpeg",
+      "url": "https://eu-images.contentstack.com/v3/assets/blt46eacf701554951d/blt21e09b2e9dd93f76/6b01668056870f76fa68ae1a/feather-alert-circle-icon.jpeg",
+      "ACL": [],
+      "is_dir": false,
+      "parent_uid": "blt5c9927c8731e663b",
+      "_version": 3,
+      "title": "feather-alert-circle-icon.jpeg",
+      "description": ""
+    }
+  },
+  "account_compromised_view": {
+    "reason_options": [
+      "Someone linked an unknown account to my Activision account.",
+      "Someone changed my Activision account details (email address password friends etc )",
+      "Someone took full control of my Activision account. I'm locked out."
+    ],
+    "acct_compromised_link": { "title": "None of these apply.", "href": "" },
+    "continue_request": { "title": "CONTINUE WITH MY REQUEST", "href": "" },
+    "sub_title": "* Please select all that apply.",
+    "title": "Tell us why you think your Activision account was hacked."
+  },
+  "different_account_view": [
+    {
+      "different_account_-issue": {
+        "section_title": "I have a different issue with my account.",
+        "_metadata": { "uid": "csa57bfb1985126d3d" },
+        "intro_description": "Please select the account issue you have:\n\n",
+        "accordion_items": [
+          {
+            "accordion_items": {
+              "accordion_heading": "ACCOUNT EMAIL VERIFICATION",
+              "_metadata": { "uid": "cs658bddd485bad7c1" },
+              "accordion_content": "<p>For issues related to account verification,&nbsp;</p><p>please check out <a href=\"https://support.activision.com/articles/activision-account-email-verification\"><strong>Activision Account Email&nbsp;</strong></a><a href=\"https://support.activision.com/articles/activision-account-email-verification\"><strong></strong></a></p><p><a href=\"https://support.activision.com/articles/activision-account-email-verification\"><strong>Verification.</strong></a></p>"
+            }
+          },
+          {
+            "accordion_items": {
+              "accordion_heading": "ACCOUNT CREDENTIALS",
+              "_metadata": { "uid": "cs7dcbad877d029696" },
+              "accordion_content": "<p>For issues related to account credentials,</p><p>&nbsp;please check out <a href=\"https://support.activision.com/articles/managing-your-activision-profile\"><strong>Managing Your Activision&nbsp;</strong></a></p><p><a href=\"https://support.activision.com/articles/managing-your-activision-profile\"><strong>Account</strong></a>.</p><br /><p>For more help, please reach out to us through&nbsp;</p><p><a href=\"https://support.activision.com/options\"><strong>Support Options</strong></a>.</p>"
+            }
+          },
+          {
+            "accordion_items": {
+              "accordion_heading": "BANS/ENFORCEMENT",
+              "_metadata": { "uid": "csa08fa59dcc93400e" },
+              "accordion_content": "<p>For information about bans and enforcement,&nbsp;</p><p>please review the <a href=\"https://support.activision.com/articles/call-of-duty-security-and-enforcement-policy\"><em>Call of Duty</em><strong> Security and&nbsp;</strong></a></p><p><a href=\"https://support.activision.com/articles/call-of-duty-security-and-enforcement-policy\"><strong>Enforcement Policy</strong></a>.</p><br /><p>You can also submit a request to <a href=\"https://support.activision.com/ban-appeal\"><strong>Appeal a Ban</strong></a>.</p>"
+            }
+          },
+          {
+            "accordion_items": {
+              "accordion_heading": "LINKING/UNLINKING",
+              "_metadata": { "uid": "cs2e44d2f25c549348" },
+              "accordion_content": "<p>For issues related to linking or unlinking accounts,&nbsp;</p><p>please check out <a href=\"https://support.activision.com/articles/managing-your-activision-profile\"><strong>Managing Your&nbsp;</strong></a></p><p><a href=\"https://support.activision.com/articles/managing-your-activision-profile\"><strong>Activision Account</strong></a>.</p><br /><p>For more help, please submit a ticket through&nbsp;</p><p><a href=\"https://support.activision.com/options\"><strong>Support Options</strong></a>.</p>"
+            }
+          },
+          {
+            "accordion_items": {
+              "accordion_heading": "TWO-FACTOR AUTHENTICATION",
+              "_metadata": { "uid": "cs15b30e9d178ed2b8" },
+              "accordion_content": "<p>If you’re having issues with two-factor&nbsp;</p><p>authentication, please review <a href=\"https://support.activision.com/articles/using-two-factor-authentication-with-an-activision-account\"><strong>Using Two-</strong></a></p><p><a href=\"https://support.activision.com/articles/using-two-factor-authentication-with-an-activision-account\"><strong>Factor Authentication (2FA) with an Activision&nbsp;</strong></a></p><p><a href=\"https://support.activision.com/articles/using-two-factor-authentication-with-an-activision-account\"><strong>Account</strong></a>.</p><p>&nbsp;</p><p>For more help, please submit a ticket through&nbsp;</p><p><a href=\"https://support.activision.com/options\"><strong>Support Options</strong></a>.</p>"
+            }
+          },
+          {
+            "accordion_items": {
+              "accordion_heading": "SOMETHING ELSE",
+              "_metadata": { "uid": "cs9d0e150d37597053" },
+              "accordion_content": "<p>Please submit a ticket through <a href=\"https://support.activision.com/options\"><strong>Support&nbsp;</strong></a><a href=\"https://support.activision.com/options\"><strong></strong></a><a href=\"https://support.activision.com/options\"><strong>Options</strong></a>.</p>"
+            }
+          }
+        ]
+      }
+    }
+  ]
 }

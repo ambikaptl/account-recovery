@@ -1,5 +1,13 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+    turbopack: {
+    rules: {
+      "*.less": {
+        loaders: ["less-loader"],
+        as: "*.css",
+      },
+    },
+  },
   images: {
     // Configure allowed hostnames for Next.js Image Optimization
     remotePatterns: [

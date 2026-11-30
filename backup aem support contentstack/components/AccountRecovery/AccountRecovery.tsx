@@ -1,9 +1,11 @@
 "use client";
 
-import { useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import DOMPurify from "isomorphic-dompurify";
 import "bootstrap/dist/css/bootstrap.min.css";
-import "./AccountRecovery.css";
+//import "./AccountRecovery.css";
+import "./modal.less";
+import "./account-recovery.less";
 
 type Entry = Record<string, unknown>;
 type Step =
@@ -57,6 +59,35 @@ export default function AccountRecovery({
     const accountBox = asEntry(entry.account_box);
     const assets = asEntry(entry.assets);
     const selfService = asEntry(entry.self_service_paths);
+    const compromisedAction = asEntry(selfService.account_compromised_action);
+    const differentAccountAction = asEntry(selfService.different_account_action);
+    const compromisedView = asEntry(entry.account_compromised_view);
+    const differentAccountRoot = Array.isArray(entry.different_account_view)
+      ? asEntry(entry.different_account_view[0])
+      : {};
+    const differentAccountSection = asEntry(
+      Object.entries(differentAccountRoot).find(
+        ([, value]) =>
+          value !== null && typeof value === "object" && !Array.isArray(value),
+      )?.[1],
+    );
+    const compromisedReasons = Array.isArray(compromisedView.reason_options)
+      ? compromisedView.reason_options.filter(
+          (reason): reason is string => typeof reason === "string",
+        )
+      : [];
+    const differentAccountAccordionItems = Array.isArray(
+      differentAccountSection.accordion_items,
+    )
+      ? differentAccountSection.accordion_items.map((value) => {
+          const item = asEntry(asEntry(value).accordion_items);
+          return {
+            uid: text(asEntry(item._metadata), "uid"),
+            title: text(item, "accordion_heading"),
+            body: text(item, "accordion_content"),
+          };
+        })
+      : [];
 
     const gameTitles = Array.isArray(form.game_title)
       ? form.game_title.map((value) => asEntry(value)).filter(
@@ -86,97 +117,25 @@ export default function AccountRecovery({
       tempModalContent: text(modal, "create_temp_account_modal_content"),
       modalCancel: text(modal, "close_button_text", "CANCEL"),
       modalContinue: text(modal, "logout_button_text", "LOG OUT TO CONTINUE"),
-      landingHeading: text(
-        selfService,
-        "landing_header",
-        "How can we help with your account?",
+      landingHeading: text(selfService, "title"),
+      landingBody: text(selfService, "info"),
+      selfServiceIcon: imageUrl(selfService.warning_icon),
+      compromisedTitle: text(compromisedView, "title"),
+      compromisedSubtitle: text(compromisedView, "sub_title"),
+      differentAccountAction: text(differentAccountAction, "title"),
+      compromisedAction: text(compromisedAction, "title"),
+      compromisedReasons,
+      noneApply: text(asEntry(compromisedView.acct_compromised_link), "title"),
+      selfServiceContinue: text(asEntry(compromisedView.continue_request), "title"),
+      differentAccountSectionTitle: text(
+        differentAccountSection,
+        "section_title",
       ),
-      landingBody: text(
-        selfService,
-        "landing_body",
-        "Select an option to find the right support for your issue.",
-      ),
-      differentAccountAction: text(
-        selfService,
-        "different_account_button",
-        "I need help with a different account issue",
-      ),
-      compromisedAction: text(
-        selfService,
-        "account_compromised_button",
-        "My account was hacked",
-      ),
-      compromisedHeading: text(
-        selfService,
-        "compromised_header",
-        "Which of the following describes your issue?",
-      ),
-      reasonLinkedAccount: text(
-        selfService,
-        "reason_linked_account",
-        "I linked a different account",
-      ),
-      reasonNoAccess: text(
-        selfService,
-        "reason_account_access",
-        "I can’t access my account",
-      ),
-      reasonFullControl: text(
-        selfService,
-        "reason_full_control",
-        "Someone else has full control of my account",
-      ),
-      noneApply: text(selfService, "none_apply_button", "None of these apply"),
-      selfServiceContinue: text(selfService, "continue_button", "Continue"),
       differentAccountIntro: text(
-        selfService,
-        "different_account_intro",
-        "Select the issue that best matches what you need help with.",
+        differentAccountSection,
+        "intro_description",
       ),
-      twoFactorTitle: text(
-        selfService,
-        "two_factor_title",
-        "Two-factor authentication",
-      ),
-      twoFactorBody: text(
-        selfService,
-        "two_factor_body",
-        "Review your two-factor authentication settings.",
-      ),
-      emailIssueTitle: text(selfService, "email_title", "Email address"),
-      emailIssueBody: text(
-        selfService,
-        "email_body",
-        "Get help with the email address on your account.",
-      ),
-      linkingIssueTitle: text(selfService, "linking_title", "Account linking"),
-      linkingIssueBody: text(
-        selfService,
-        "linking_body",
-        "Get help linking or unlinking accounts.",
-      ),
-      bansIssueTitle: text(selfService, "bans_title", "Ban appeal"),
-      bansIssueBody: text(
-        selfService,
-        "bans_body",
-        "Get help with an enforcement action.",
-      ),
-      credentialsIssueTitle: text(
-        selfService,
-        "credentials_title",
-        "Account credentials",
-      ),
-      credentialsIssueBody: text(
-        selfService,
-        "credentials_body",
-        "Get help signing in to your account.",
-      ),
-      elseIssueTitle: text(selfService, "else_title", "Something else"),
-      elseIssueBody: text(
-        selfService,
-        "else_body",
-        "Browse other account support options.",
-      ),
+      differentAccountAccordionItems,
       unauthContent: text(unauth, "step_1_content"),
       cantLogin: text(unauth, "can_t_login_button_text"),
       login: text(unauth, "login_button_text"),
@@ -218,7 +177,6 @@ export default function AccountRecovery({
       linkVerify: text(link, "verify_to_continue_button_text"),
       accountDetailsHeader: text(form, "account_details_header"),
       accountDetailsSubText: text(form, "account_details_sub_text"),
-      accountDetailsNote: text(form, "account_details_note_text"),
       requiredText: text(form, "required_text"),
       requiredError: text(form, "required_error_text"),
       emailMainLabel: text(form, "email_main_label"),
@@ -233,17 +191,12 @@ export default function AccountRecovery({
       additionalSubLabel: text(form, "additional_details_sub_label"),
       additionalError: text(form, "additional_detail_error_text"),
       submitText: text(form, "submit_button_text"),
-      submitError: text(form, "submit_error_text"),
       gameTitles,
       accountTitle: text(accountBox, "atvi_account_title"),
       linkedTitle: text(accountBox, "linked_account_title"),
       systemLabels,
       successContent: text(success, "success_content"),
-      existsContent: text(success, "case_already_exists_content"),
-      errorContent: text(success, "error_content"),
       successHeader: text(success, "success_header"),
-      existsHeader: text(success, "case_already_exists_header"),
-      errorHeader: text(success, "error_header"),
       asset: (name: string) => imageUrl(assets[name]),
     };
   }, [data]);
@@ -252,12 +205,12 @@ export default function AccountRecovery({
   const [dialogOpen, setDialogOpen] = useState(true);
   const [dialogView, setDialogView] = useState<DialogView>("default");
   const [dialogBackView, setDialogBackView] = useState<DialogView>("default");
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const [modalOpen, setModalOpen] = useState(false);
   const [modalUsesTempCopy, setModalUsesTempCopy] = useState(false);
   const [accountType, setAccountType] = useState<"atvi" | "temp" | "link" | null>(
     null,
   );
-  const [tempAccountCreated, setTempAccountCreated] = useState(false);
   const [tempVerificationRequested, setTempVerificationRequested] =
     useState(false);
   const [linkVerificationRequested, setLinkVerificationRequested] =
@@ -272,22 +225,23 @@ export default function AccountRecovery({
   const [game, setGame] = useState("");
   const [details, setDetails] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [apiError, setApiError] = useState(
-    "Account/profile API is not connected. Login state and linked-account details are placeholders in this preview.",
-  );
   const [compromiseStep, setCompromiseStep] = useState("");
-  const [caseNumber, setCaseNumber] = useState("{{CASENUMBER}}");
-  const [successType, setSuccessType] = useState<
-    "success" | "exists" | "error"
-  >("success");
+  const caseNumber = "{{CASENUMBER}}";
   const [progress, setProgress] = useState(15);
   const [backSteps, setBackSteps] = useState<Step[]>([]);
 
-  const reportApiUnavailable = (action: string) => {
-    setApiError(
-      `API is not working: ${action} is unavailable in this migration preview.`,
-    );
-  };
+  useEffect(() => {
+    
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (dialogOpen && !dialog.open) dialog.showModal();
+    if (!dialogOpen && dialog.open) dialog.close();
+
+    return () => {
+      if (dialog.open) dialog.close();
+    };
+  }, [dialogOpen]);
 
   const goTo = (nextStep: Step, nextProgress: number) => {
     setBackSteps((previous) => [...previous, step]);
@@ -340,12 +294,6 @@ export default function AccountRecovery({
     }
 
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0) return;
-
-    reportApiUnavailable("Submitting your account recovery request");
-    setSuccessType("error");
-    setStep("success");
-    setProgress(100);
   };
 
   const platformButtons = [
@@ -353,28 +301,28 @@ export default function AccountRecovery({
       className: "ps",
       provider: "psn",
       label: content.psnLogin,
-      image: content.asset("playstation_logo"),
+      image: content.asset("psn"),
       alt: "PlayStation",
     },
     {
       className: "xbox",
       provider: "xbl",
       label: content.xboxLogin,
-      image: content.asset("xbox_logo"),
+      image: content.asset("xbox"),
       alt: "Xbox",
     },
     {
       className: "steam",
       provider: "steam",
       label: content.steamLogin,
-      image: content.asset("steam_logo"),
+      image: content.asset("steam"),
       alt: "Steam",
     },
     {
       className: "bnet",
       provider: "battle",
       label: content.battleLogin,
-      image: content.asset("battle_net_logo"),
+      image: content.asset("battlelogo"),
       alt: "Battle.net",
     },
     ...(content.ubisoftEnabled && content.ubiLogin
@@ -383,7 +331,7 @@ export default function AccountRecovery({
             className: "ubi",
             provider: "ubi",
             label: content.ubiLogin,
-            image: content.asset("ubisoft_logo"),
+            image: content.asset("ubisoft"),
             alt: "Ubisoft",
           },
         ]
@@ -394,60 +342,77 @@ export default function AccountRecovery({
             className: "na",
             provider: "na",
             label: content.nintendoLogin,
-            image: content.asset("nintendo_logo"),
+            image: content.asset("switchlogo"),
             alt: "Nintendo",
           },
         ]
       : []),
   ];
-  const alertIcon = content.asset("feather-alert-circle-icon");
+  const alertIcon = content.asset("feather_alert_circle_icon");
 
   return (
     <div className="account-recovery">
       {dialogOpen ? (
-        <dialog className="self-service-paths" open aria-modal="true">
-          <main className="dialog-container container">
+        <dialog ref={dialogRef} className="self-service-paths" aria-modal="true">
+          <main>
             <div className="icons">
-              <button
-                type="button"
-                className={`back icon btn btn-link ${dialogView === "default" ? "hidden" : ""}`}
-                aria-label="Back"
-                onClick={() => {
-                  setDialogView(dialogBackView);
-                  setSelectedReasons([]);
-                }}
-              >
-                ←
-              </button>
-              {dialogView !== "default" && alertIcon ? (
-                <img
+              {dialogView !== "default" ? (
+                <button
+                  type="button"
+                  className="back icon"
+                  aria-label="Back"
+                  style={{
+                    display: "block",
+                    minWidth: 0,
+                    padding: 0,
+                    border: 0,
+                    backgroundColor: "transparent",
+                    backgroundImage: "none",
+                    color: "transparent",
+                  }}
+                  onClick={() => {
+                    setDialogView(dialogBackView);
+                    setSelectedReasons([]);
+                  }}
+                >
+                  {content.asset("arrow_right") ? (
+                    <img
+                      src={content.asset("arrow_right")}
+                      alt=""
+                      aria-hidden="true"
+                      style={{
+                        display: "block",
+                        width: "24px",
+                        height: "24px",
+                      }}
+                    />
+                  ) : null}
+                </button>
+              ) : null}
+              {content.selfServiceIcon ? (
+                <div
                   className="warning icon"
-                  src={alertIcon}
-                  alt=""
                   aria-hidden="true"
+                  style={{
+                    backgroundImage: `url("${content.selfServiceIcon}")`,
+                  }}
                 />
               ) : null}
             </div>
             {dialogView === "default" ? (
               <section className="default-view view display">
-                <h3 className="title dialog-title-row">
-                  {alertIcon ? (
-                    <img
-                      className="warning icon"
-                      src={alertIcon}
-                      alt=""
-                      aria-hidden="true"
-                    />
-                  ) : null}
-                  <span>{content.landingHeading}</span>
-                </h3>
-                <section className="info">{content.landingBody}</section>
-                <section className="cta row">
+                <h3>{content.landingHeading}</h3>
+                <div
+                  className="info"
+                  dangerouslySetInnerHTML={sanitizedHtml(content.landingBody)}
+                />
+                <div className="cta">
                   <button
                     type="button"
-                    className="different-account-action btn btn-outline-dark col"
+                    className="different-account-action"
                     onClick={() => {
                       setDialogBackView("default");
+                      setIssueAccordionOpen(null);
                       setDialogView("different-account");
                     }}
                   >
@@ -455,7 +420,7 @@ export default function AccountRecovery({
                   </button>
                   <button
                     type="button"
-                    className="account-compromised-action btn btn-dark col"
+                    className="account-compromised-action"
                     onClick={() => {
                       setSelectedReasons([]);
                       setDialogBackView("default");
@@ -464,106 +429,104 @@ export default function AccountRecovery({
                   >
                     {content.compromisedAction}
                   </button>
-                </section>
+                </div>
               </section>
             ) : null}
             {dialogView === "account-compromised" ? (
-              <section className="account-compromised view display">
-                <h3>{content.compromisedHeading}</h3>
+              <section
+                className="account-compromised view"
+                style={{ display: "block" }}
+              >
+                <h3>{content.compromisedTitle}</h3>
+                <p className="reason-subtitle">{content.compromisedSubtitle}</p>
                 <section className="reason-options">
-                  {[
-                    ["diff-acc-linked", content.reasonLinkedAccount],
-                    ["unable-to-access", content.reasonNoAccess],
-                    ["full-control", content.reasonFullControl],
-                  ].map(([id, label]) => (
-                    <div className="form-check" key={id}>
-                      <label className="form-check-label" htmlFor={id}>
-                        <input
-                          className="form-check-input"
-                          type="checkbox"
-                          id={id}
-                          name="reason"
-                          value={id}
-                          checked={selectedReasons.includes(id)}
-                          onChange={() => toggleReason(id)}
-                        />
-                        {label}
-                        <span className="checkmark" />
-                      </label>
-                    </div>
-                  ))}
+                  {content.compromisedReasons.map((reason, index) => {
+                    const id = `diff-acc-linked-${index}`;
+                    return (
+                      <div key={id}>
+                        <label htmlFor={id}>
+                          <input
+                            type="checkbox"
+                            id={id}
+                            name="reason"
+                            value={reason}
+                            checked={selectedReasons.includes(reason)}
+                            onChange={() => toggleReason(reason)}
+                          />
+                          {reason}
+                          <span className="checkmark" />
+                        </label>
+                      </div>
+                    );
+                  })}
                 </section>
-                <button
-                  type="button"
-                  className="link-button acct-compromised-link btn btn-link"
-                  onClick={() => {
-                    setDialogBackView("account-compromised");
-                    setDialogView("different-account");
-                  }}
-                >
-                  {content.noneApply}
-                </button>
-                <button
-                  type="button"
-                  className="continue-request btn btn-dark"
-                  disabled={selectedReasons.length === 0}
-                  onClick={() => {
-                    setDialogOpen(false);
-                    setStep("account-confirm");
-                  }}
-                >
-                  {content.selfServiceContinue}
-                </button>
+                <div>
+                  <button
+                    type="button"
+                    className="link-button"
+                    onClick={() => {
+                      setDialogBackView("account-compromised");
+                      setIssueAccordionOpen(null);
+                      setDialogView("different-account");
+                    }}
+                  >
+                    {content.noneApply}
+                  </button>
+                </div>
+                <div>
+                  <button
+                    type="button"
+                    className="continue-request"
+                    disabled={selectedReasons.length === 0}
+                    onClick={() => {
+                      setDialogOpen(false);
+                      setStep("account-confirm");
+                    }}
+                  >
+                    {content.selfServiceContinue}
+                  </button>
+                </div>
               </section>
             ) : null}
             {dialogView === "different-account" ? (
-              <section className="different-account view display">
-                <p>{content.differentAccountIntro}</p>
+              <section
+                className="different-account view"
+                style={{ display: "flex" }}
+              >
+                <h3>{content.differentAccountSectionTitle}</h3>
+                <p className="pre-line">{content.differentAccountIntro}</p>
                 <section className="issue-options">
-                  <div className="panel-group" id="modal-acc">
-                    {[
-                      ["two-factor", content.twoFactorTitle, content.twoFactorBody],
-                      ["email", content.emailIssueTitle, content.emailIssueBody],
-                      ["linking", content.linkingIssueTitle, content.linkingIssueBody],
-                      ["bans", content.bansIssueTitle, content.bansIssueBody],
-                      ["account-credentials", content.credentialsIssueTitle, content.credentialsIssueBody],
-                      ["else", content.elseIssueTitle, content.elseIssueBody],
-                    ].map(([id, title, body]) => (
-                      <div className="panel panel-default card" key={id}>
-                        <div className="panel-heading card-header" role="tab">
-                          <h3 className="panel-title">
-                            <button
-                              className={`${issueAccordionOpen === id ? "" : "collapsed "}btn btn-link`}
-                              type="button"
-                              data-toggle="collapse"
-                              aria-expanded={issueAccordionOpen === id}
-                              onClick={() =>
+                  <div className="panel-group">
+                    {content.differentAccountAccordionItems.map((item) => (
+                      <div className="panel" key={item.uid}>
+                        <div className="panel-heading">
+                          <h3>
+                            <a
+                              href={`#${item.uid}`}
+                              aria-expanded={issueAccordionOpen === item.uid}
+                              onClick={(event) => {
+                                event.preventDefault();
                                 setIssueAccordionOpen((open) =>
-                                  open === id ? null : id,
-                                )
-                              }
+                                  open === item.uid ? null : item.uid,
+                                );
+                              }}
                             >
-                              <span className="def-txt">{title}</span>
-                              <span className="selected-option inactive" />
-                            </button>
+                              <span className="def-txt">{item.title}</span>
+                            </a>
                           </h3>
                         </div>
-                        {issueAccordionOpen === id ? (
-                          <div className="panel-collapse collapse show">
-                            <div className="panel-body card-body">{body}</div>
+                        {issueAccordionOpen === item.uid ? (
+                          <div className="collapse in show" id={item.uid}>
+                            <div
+                              className="panel-body"
+                              dangerouslySetInnerHTML={sanitizedHtml(item.body)}
+                            />
                           </div>
                         ) : null}
                       </div>
                     ))}
                   </div>
                 </section>
-                <button
-                  type="button"
-                  className="btn btn-secondary"
-                  onClick={() => setDialogOpen(false)}
-                >
-                  Close
-                </button>
               </section>
             ) : null}
           </main>
@@ -655,13 +618,6 @@ export default function AccountRecovery({
                   } else if (accountType === "link") {
                     setLinkVerificationRequested(true);
                   }
-                  reportApiUnavailable(
-                    accountType === "temp"
-                      ? "Creating or verifying a temporary account"
-                      : accountType === "link"
-                        ? "Linking an account"
-                        : "Signing in",
-                  );
                 }}
               >
                 {content.modalContinue}
@@ -691,21 +647,10 @@ export default function AccountRecovery({
             <h2 className={`title default ${step === "success" ? "hidden" : ""}`}>
               {content.progressTitle}
             </h2>
-            <h2 className={`title success-header ${successType === "success" && step === "success" ? "display" : ""}`}>
+            <h2 className={`title success-header ${step === "success" ? "display" : ""}`}>
               {content.successHeader}
             </h2>
-            <h2 className={`title case-exists-header ${successType === "exists" && step === "success" ? "display" : ""}`}>
-              {content.existsHeader}
-            </h2>
-            <h2 className={`title error-header ${successType === "error" && step === "success" ? "display" : ""}`}>
-              {content.errorHeader}
-            </h2>
           </div>
-          {apiError ? (
-            <div className="box warning error text-center api-error" role="alert">
-              {apiError}
-            </div>
-          ) : null}
           <div className="prog-wrapper">
             <div
               className="progress-container progress"
@@ -728,11 +673,11 @@ export default function AccountRecovery({
           data-step-percent="15"
         >
           <div className="box">
-            {content.asset("activision_large_logo") ? (
+            {content.asset("atvibiglogo") ? (
               <img
                 className="atvi-title"
-                src={content.asset("activision_large_logo")}
-                alt="ATVI Logo"
+                src={content.asset("atvibiglogo")}
+                alt="Activision Logo"
               />
             ) : null}
             <div className="content">{content.unauthContent}</div>
@@ -756,11 +701,11 @@ export default function AccountRecovery({
                   setModalOpen(true);
                 }}
               >
-                {content.asset("activision_logo") ? (
+                {content.asset("atvilogo") ? (
                   <img
                     className="atvi-logo"
-                    src={content.asset("activision_logo")}
-                    alt="ATVI Logo"
+                    src={content.asset("atvilogo")}
+                    alt="Activision Logo"
                   />
                 ) : null}
                 <span>{content.login}</span>
@@ -783,10 +728,11 @@ export default function AccountRecovery({
           data-step-percent="15"
         >
           <div className="initial-warning">
-            <div>
-              <p>{content.confirmedContent}</p>
-            </div>
-            <div className="box warning">
+            <div
+              className="pre-line"
+              dangerouslySetInnerHTML={sanitizedHtml(content.confirmedContent)}
+            />
+            <div className="box warning error">
               <span className="attention-icon" aria-hidden="true">
                 {alertIcon ? <img src={alertIcon} alt="" /> : "!"}
               </span>
@@ -829,10 +775,11 @@ export default function AccountRecovery({
           data-step-percent="30"
         >
           <div className="initial-warning">
-            <div>
-              <p>{content.confirmedContent}</p>
-            </div>
-            <div className="box warning">
+            <div
+              className="pre-line"
+              dangerouslySetInnerHTML={sanitizedHtml(content.confirmedContent)}
+            />
+            <div className="box warning error">
               <span className="attention-icon" aria-hidden="true">
                 {alertIcon ? <img src={alertIcon} alt="" /> : "!"}
               </span>
@@ -842,15 +789,15 @@ export default function AccountRecovery({
           <div className="box">
             <div className="title-row">
               {[
-                ["playstation_logo", "PSN Logo", ""],
-                ["xbox_logo", "Xbox Logo", ""],
-                ["steam_logo", "Steam Logo", ""],
-                ["battle_net_logo", "Battle Net Logo", ""],
+                ["psn", "PlayStation Logo", ""],
+                ["xbox", "Xbox Logo", ""],
+                ["steam", "Steam Logo", ""],
+                ["battlelogo", "Battle.net Logo", ""],
                 ...(content.ubisoftEnabled
-                  ? [["ubisoft_logo", "Ubisoft Logo", "ubi"]]
+                  ? [["ubisoft", "Ubisoft Logo", "ubi"]]
                   : []),
                 ...(content.nintendoLogin
-                  ? [["nintendo_logo", "Nintendo Logo", "na"]]
+                  ? [["switchlogo", "Nintendo Switch Logo", "na"]]
                   : []),
               ].map(([key, alt, className]) =>
                 content.asset(key) ? (
@@ -864,16 +811,13 @@ export default function AccountRecovery({
               )}
             </div>
             <div className="content">{content.firstPartyContent}</div>
-            <div className="button-group first-party-grid row">
+            <div className="button-group first-party-grid">
               {platformButtons.map((platform) => (
                 <button
                   key={platform.provider}
                   type="button"
-                  className={`car-button fp ${platform.className} btn btn-dark col-md-6`}
+                  className={`car-button fp ${platform.className} btn btn-dark`}
                   data-redirect={platform.provider}
-                  onClick={() =>
-                    reportApiUnavailable(`${platform.label} sign-in`)
-                  }
                 >
                   {platform.image ? (
                     <img
@@ -922,8 +866,8 @@ export default function AccountRecovery({
               <div className="box-container">
                 <div className="title">{content.accountTitle}</div>
                 <div className="list">
-                  <span className="atvi-email">N/A</span>
-                  <span className="atvi-acct">N/A</span>
+                  <span className="atvi-email" />
+                  <span className="atvi-acct" />
                 </div>
               </div>
               <span className="seperator" />
@@ -938,7 +882,7 @@ export default function AccountRecovery({
                         data-platform={provider}
                         key={provider || index}
                       >
-                        {text(label, "system_label")}: <span className="acct">N/A</span>
+                        {text(label, "system_label")}: <span className="acct" />
                       </span>
                     );
                   })}
@@ -1020,7 +964,7 @@ export default function AccountRecovery({
           <div className="box">
             <h3 className="title">{content.tempBoxTitle}</h3>
             <div
-              className="box warning"
+              className="box warning error"
               dangerouslySetInnerHTML={sanitizedHtml(content.tempAttention)}
             />
             <div
@@ -1042,7 +986,6 @@ export default function AccountRecovery({
                   data-account-type="temp"
                   onClick={() => {
                     setAccountType("temp");
-                    setTempAccountCreated(true);
                     setModalUsesTempCopy(true);
                     setModalOpen(true);
                   }}
@@ -1059,9 +1002,6 @@ export default function AccountRecovery({
                 className="car-button verify btn btn-dark col"
                 data-next-step="logged-in"
                 data-trigger="temp"
-                onClick={() =>
-                  reportApiUnavailable("Verifying the temporary account")
-                }
               >
                 {content.tempVerify}
               </button>
@@ -1116,9 +1056,6 @@ export default function AccountRecovery({
                 className="car-button link-verify btn btn-dark col"
                 data-next-step="logged-in"
                 data-trigger="link"
-                onClick={() =>
-                  reportApiUnavailable("Verifying linked accounts")
-                }
               >
                 {content.linkVerify}
               </button>
@@ -1139,8 +1076,8 @@ export default function AccountRecovery({
               <div className="box-container">
                 <div className="title">{content.accountTitle}</div>
                 <div className="list">
-                  <span className="atvi-email">{email || "N/A"}</span>
-                  <span className="atvi-acct">N/A</span>
+                  <span className="atvi-email">{email}</span>
+                  <span className="atvi-acct" />
                 </div>
               </div>
               <span className="seperator" />
@@ -1151,16 +1088,13 @@ export default function AccountRecovery({
                     const provider = text(label, "system_value");
                     return (
                       <span className={`atvi-${provider}`} key={provider || index}>
-                        {text(label, "system_label")}: <span className="acct">N/A</span>
+                        {text(label, "system_label")}: <span className="acct" />
                       </span>
                     );
                   })}
                 </div>
               </div>
             </div>
-            {tempAccountCreated ? (
-              <div className="note">{content.accountDetailsNote}</div>
-            ) : null}
           </div>
           <form id="submitForm" className="submit-form" onSubmit={submitForm}>
             <div>*{content.requiredText}</div>
@@ -1266,11 +1200,6 @@ export default function AccountRecovery({
               name="isUbisoftEnabled"
               value={String(content.ubisoftEnabled)}
             />
-            {successType === "error" && step === "success" ? (
-              <div className="box warning error text-center submit-error">
-                {content.submitError}
-              </div>
-            ) : null}
             <div className="button-group centered row">
               <button
                 type="submit"
@@ -1289,18 +1218,10 @@ export default function AccountRecovery({
         >
           <div className="centered">
             <div
-              className={`success-content message ${successType === "success" ? "display" : ""}`}
+              className="success-content message display"
               dangerouslySetInnerHTML={sanitizedHtml(
                 content.successContent.replace("{{CASENUMBER}}", caseNumber),
               )}
-            />
-            <div
-              className={`exists-content message ${successType === "exists" ? "display" : ""}`}
-              dangerouslySetInnerHTML={sanitizedHtml(content.existsContent)}
-            />
-            <div
-              className={`error-content message ${successType === "error" ? "display" : ""}`}
-              dangerouslySetInnerHTML={sanitizedHtml(content.errorContent)}
             />
           </div>
         </section>
