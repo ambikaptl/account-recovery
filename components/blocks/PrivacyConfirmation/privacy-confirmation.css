@@ -1,0 +1,1004 @@
+@scope (html:has(.privacy-confirmation)) {
+:scope {
+    scroll-behavior: smooth;
+}
+
+.privacy-confirmation {
+    background-color: white;
+    padding-bottom: 2rem;
+    font-size: 16px;
+    
+    .center-text {
+        text-align: center;
+    }
+    
+    .codm-modal, .wzm-modal {
+        display: none;
+        justify-content: center;
+        align-items: center;
+        position: fixed;
+        background-color: rgba(0, 0, 0, 0.6);
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        z-index: 99999;
+        
+        &.open {
+            display: flex;
+        }
+        
+        .modal-box {
+            display: flex;
+            position: relative;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+            background-color: white;
+            border-radius: 4px;
+            padding: 4rem;
+            max-width: 100%;
+            
+            &.wzm {
+                max-width: 420px;
+            }
+            
+            @media (max-width: 768px) {
+                padding-left: 1rem;
+                padding-right: 1rem;
+                
+                &.wzm {
+                    width: 100%;
+                    height: 100%;
+                    justify-content: flex-start;
+                    max-width: 100%;
+                    padding: 3rem;
+                    overflow: auto;
+                }
+            }
+            
+            .bold {
+                font-weight: 700;
+            }
+            
+            .close-modal, .wzm-close-modal {
+                position: absolute;
+                top: 2rem;
+                right: 2rem;
+                width: 1.5rem;
+                max-width: 1.5rem;
+                height: 1.5rem;
+                max-height: 1.5rem;
+                cursor: pointer;
+            }
+            
+            .codm-logo, .wzm-logo {
+                width: 140px;
+                margin-bottom: 2rem;
+            }
+            
+            .has-atvi, .no-atvi {
+                display: none;
+                
+                &.display {
+                    display: flex;
+                    
+                    &.close-and-atvi {
+                        display: block;
+                    }
+                }
+            }
+            
+            .hr-content {
+                position: relative;
+                text-align: center;
+                margin: 12px 0;
+                
+                p {
+                    margin: 0 auto;
+                    max-width: 75%;
+                }
+                
+                &:before, &:after {
+                    content:" ";
+                    height: 1px;
+                    width: 20px;
+                    background: #000000;
+                    display: block;
+                    position: absolute;
+                    top: 50%;
+                }
+                
+                &:before {
+                    left: 0;
+                }
+                &:after {
+                    right: 0;
+                }
+            }
+            
+            .input-holder {
+                display: flex;
+                width: 100%;
+                position: relative;
+                align-items: center;
+                
+                &.wzm {
+                    flex-direction: column;
+                    align-items: flex-start;
+                    width: 90%;
+                    
+                    @media(max-width: 768px) {
+                        width: 100%;
+                    }
+                }
+                
+                .label-container {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    
+                    label {
+                        margin-bottom: 0;
+                        font-weight: 400;
+                    }
+                    
+                    .tooltip-icon {
+                        margin-bottom: 2px;
+                    }
+                }
+                
+                input {
+                    width: 100%;
+                    padding: 0.5rem;
+                }
+                .tooltip-icon {
+                    position: absolute;
+                    right: 1.5rem;
+                    cursor: pointer;
+                    
+                    &.wzm {
+                        position: static;
+                    }
+                    
+                    .tooltip-box {
+                        --padding-gap: 1rem;
+                        display: none;
+                        position: absolute;
+                        flex-direction: column;
+                        gap: var(--padding-gap);
+                        background-color: #667184;
+                        color: white;
+                        box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.8);
+                        transform: translate(5%, -50%);
+                        z-index: 99999;
+                            
+                        @media (max-width: 768px) {
+                            transform: translate(9%, -50%);
+                        }
+                        
+                        &:after {
+                          content: "";
+                          position: absolute;
+                          top: 50%;
+                          right: 100%;
+                          margin-bottom: -10px;
+                          border-width: 10px;
+                          border-style: solid;
+                          border-color: transparent #667184 transparent transparent;
+                        }
+                        
+                        span, img {
+                            padding-left: var(--padding-gap);
+                            padding-right: var(--padding-gap);
+                            
+                            @media(max-width: 768px) {
+                                max-width: 250px;
+                            }
+                        }
+                        
+                        .tooltip-title {
+                            background-color: #ffea20;
+                            color: black;
+                            padding-top: var(--padding-gap);
+                            padding-bottom: var(--padding-gap);
+                        }
+                    }
+                    
+                    .hover-icon {
+                        height: 1.5rem;
+                    }
+                    
+                    &:hover {
+                        .tooltip-box {
+                            display: flex;
+                        }
+                    }
+                }
+            }
+            
+            .error {
+                display: none;
+                width: 90%;
+                margin-top: -10px;
+                color: #FF4F15;
+                
+                @media(max-width: 768px) {
+                    width: 100%;
+                }
+                
+                p {
+                    margin: 0;
+                }
+                
+                &.display {
+                    display: flex;
+                }
+            }
+            
+            .g-recaptcha {
+                &.wzm {
+                    margin-top: 8px;
+                }
+            }
+            
+            button {
+                background-color: #474647;
+                border: 1px solid #474647;
+                border-radius: 4px;
+                outline: none;
+                color: white;
+                font-weight: 600;
+                padding: 0.75rem 2rem;
+                min-width: 250px;
+
+                &.close-and-atvi {
+                    background-color: transparent;
+                    border: 1px solid #333333;
+                    border-radius: 5px;
+                    padding: 1rem;
+                    min-width: 168px;
+                    
+                    img {
+                        width: 84px;
+                    }
+
+                    &:hover {
+                        background-color: #e6e6e6;
+                    }
+                }
+                
+                &.wzm {
+                    background-color: #2C2C2C;
+                    border-radius: 0;
+                    
+                    @media(max-width: 768px) {
+                        width: 100%;
+                    }
+                    
+                    p {
+                        margin: 0;
+                    }
+                }
+                
+                &:hover {
+                    color: #474647;
+                    background-color: white;
+                }
+                &:disabled {
+                    opacity: 0.65;
+                }
+            }
+        }
+    }
+    .confirmation-container {
+        display: flex;
+        flex-direction: column;
+        max-width: 880px;
+        margin: auto;
+        align-items: center;
+        
+        @media (max-width: 768px) {
+            width: 95%;
+        }
+        
+        .confirmation-header {
+            margin-top: 6rem;
+            
+            @media( max-width: 768px) {
+                text-align: center;
+            }
+            
+            &.no-requests:before {
+                content: attr(data-header-no-requests);
+            }
+            
+            &.requests-inc:before {
+                content: attr(data-header-requests-inc);
+            }
+        }
+        
+        .bold {
+            font-weight: 600;
+        }
+        
+        .case-container {
+                display: flex;
+                width: 100%;
+                flex-direction: column;
+                padding-top: 4rem;
+                gap: 5rem;
+        }
+        
+        .case-display {
+            display: none;
+            flex-direction: column;
+            gap: 1rem;
+            
+            &.display {
+                display: flex;
+            }
+            
+            .case-header {
+                display: flex;
+                justify-content: space-between;
+                align-content: center;
+                position: relative;
+                padding: 2rem 2.5rem;
+                font-size: 22px;
+                line-height: 1;
+                color: white;
+                font-weight: 500;
+                background-size: 25%;
+                background-repeat: no-repeat;
+                background-position: center;
+                
+                &.ccpa > .case-header-title {
+                    max-width: 75%;
+                }
+                
+                .case-number {
+                    z-index: 2;
+                }
+                
+                &.sar {
+                    background-color: #619ce3;
+                    background-image: url(https://support.activision.com/content/dam/atvi/support/privacy-portal/icons/gdpr-banner-view.png), 
+                        url(https://support.activision.com/content/dam/atvi/support/privacy-portal/icons/gdpr-banner-download.png);
+                    background-position-x: 50%, 75%; 
+                    
+                    .case-header-title:before {
+                        content: attr(data-title-sar);
+                    }
+                }
+                &.dpr {
+                    background-color: #6e8e34;
+                    background-image: url(https://support.activision.com/content/dam/atvi/support/privacy-portal/icons/gdpr-banner-download.png);
+                    background-position-x: 50%; 
+                    
+                    .case-header-title:before {
+                        content: attr(data-title-dpr);
+                    }
+                }
+                &.rtbf {
+                    background-color: #c22043;
+                    background-image: url(https://support.activision.com/content/dam/atvi/support/privacy-portal/icons/gdpr-banner-delete.png);
+                    background-position-y: 10%;
+                    background-position-x: 35%;
+                    
+                    .case-header-title:before {
+                        content: attr(data-title-rtbf);
+                    }
+                }
+                &.ccpa {
+                    background-color: #2a486b;
+                    background-image: url(https://support.activision.com/content/dam/atvi/support/privacy-portal/icons/gdpr-banner-view.png), 
+                        url(https://support.activision.com/content/dam/atvi/support/privacy-portal/icons/gdpr-banner-download.png);
+                    background-position-x: 50%, 75%; 
+                    
+                    .case-header-title:before {
+                        content: attr(data-title-ccpa);
+                    }
+                }
+                
+                &.appeal {
+                    background-color: #777777;
+                    background-image: url(https://support.activision.com/content/dam/atvi/support/privacy-portal/icons/gdpr-banner-view.png);
+                    background-position-x: 40%; 
+                    
+                    .case-header-title:before {
+                        content: attr(data-title-appeal);
+                    } 
+                }
+                
+                &.correct {
+                    background-color: #305814;
+                    
+                    &:before {
+                        content: '';
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        background-size: 25%;
+                        background-repeat: no-repeat;
+                        background-position: center;
+                        background-image: url(https://support.activision.com/content/dam/atvi/support/privacy-portal/icons/gdpr-banner-download.png);
+                        background-position-x: 80%;
+                        transform: scaleY(-1);
+                    }
+                    
+                    .case-header-title:before {
+                        content: attr(data-title-correct);
+                    } 
+                }
+                
+                @media (max-width: 768px) {
+                    flex-direction: column;
+                    gap: 2rem;
+                    
+                    &.sar, &.dpr, &.rtbf, &.ccpa { background-image: none; }
+                }
+            }
+            .case-body {
+                display: flex;
+                flex-direction: column;
+                gap: 0.75rem;
+                padding: 2.5rem;
+                
+                .status-header {
+                    display: none;
+                    justify-content: space-between;
+                    align-content: center;
+                    flex-wrap: wrap;
+                    
+                    @media (max-width: 768px) {
+                        flex-direction: column;
+                        align-items: flex-start;
+                        align-content: flex-start;
+                        gap: 0.5rem;
+                    }
+                    
+                    &.display {
+                        display: flex;
+                    }
+                    
+                    .status-message {
+                        &.sar {
+                            &.PENDING:before {
+                                content: attr(data-pending-sar);
+                            }
+                            &.DENIED:before {
+                                content: attr(data-denied-sar);
+                            }
+                            &.READY:before {
+                                content: attr(data-ready-sar);
+                            }
+                            &.EXTENDED:before {
+                                content: attr(data-extended-sar);
+                            }
+                            &.EXPIRED:before {
+                                content: attr(data-expired-sar);
+                            }
+                        }
+                        &.dpr {
+                            &.PENDING:before {
+                                content: attr(data-pending-dpr);
+                            }
+                            &.DENIED:before {
+                                content: attr(data-denied-dpr);
+                            }
+                            &.READY:before {
+                                content: attr(data-ready-dpr);
+                            }
+                            &.EXTENDED:before {
+                                content: attr(data-extended-dpr);
+                            }
+                            &.EXPIRED:before {
+                                content: attr(data-expired-dpr);
+                            }
+                        }
+                        &.rtbf {
+                            &.PENDING:before {
+                                content: attr(data-pending-rtbf);
+                            }
+                            &.DENIED:before {
+                                content: attr(data-denied-rtbf);
+                            }
+                            &.DENIED.INVALID:before {
+                                content: attr(data-denied-invalid-id-rtbf);
+                            }
+                            &.DENIED.DUPLICATE:before {
+                                content: attr(data-denied-duplicate-rtbf);
+                            }
+                            &.READY:before {
+                                content: attr(data-ready-rtbf);
+                            }
+                            &.READY.INVALID:before {
+                                content: attr(data-ready-invalid-id-rtbf);
+                            }
+                            &.EXTENDED:before {
+                                content: attr(data-extended-rtbf);
+                            }
+                            &.EXPIRED:before {
+                                content: attr(data-expired-rtbf);
+                            }
+                            &.CANCELLED:before {
+                                content: attr(data-cancelled);
+                            }
+                            &.PENDING_CANCEL:before {
+                                content: attr(data-cancel-pending);
+                            }
+                        }
+                        &.ccpa {
+                            &.PENDING:before {
+                                content: attr(data-pending-dnsmpi);
+                            }
+                            &.READY:before {
+                                content: attr(data-ready-dnsmpi);
+                            }    
+                        }
+                        &.correct {
+                            &.PENDING:before {
+                                content: attr(data-pending-correct);
+                            }
+                            &.DENIED:before {
+                                content: attr(data-denied-correct);
+                            }
+                            &.READY:before {
+                                content: attr(data-ready-correct);
+                            }
+                            &.EXTENDED:before {
+                                content: attr(data-extended-correct);
+                            }
+                            &.EXPIRED:before {
+                                content: attr(data-expired-correct);
+                            }
+                        }
+                        &.appeal {
+                            &.PENDING:before {
+                                content: attr(data-pending-appeal);
+                            }
+                            &.DENIED:before {
+                                content: attr(data-denied-appeal);
+                            }
+                            &.READY:before {
+                                content: attr(data-ready-appeal);
+                            }
+                            &.EXTENDED:before {
+                                content: attr(data-extended-appeal);
+                            }
+                            &.EXPIRED:before {
+                                content: attr(data-expired-appeal);
+                            }
+                        }
+                    }
+                    .date-completed, .date-expired {
+                        display: none;
+                        gap: 0.5rem;
+                        
+                        &.display {
+                            display: flex;
+                        }
+                    }
+                }
+                .auth-req-message {
+                    display: none;
+
+                    &.display {
+                        display: flex;
+                    }
+                }
+                .status-body {
+                    .sar-status, .dpr-status, .rtbf-status, .ccpa-status, .appeal-status, .correct-status {
+                        & {
+                            display: none;
+                            
+                            &.display {
+                                display: flex;
+                            }
+                            
+                            .PENDING, .DENIED, .DENIED_DUPLICATE, .DENIED_INVALID, .READY, .READY_NO-DATA, .READY_NO-DATA_SOME, .READY_INVALID, .READY_NON-UNO, .READY_RTBF-FOUND, .EXTENDED, .EXPIRED, .CANCELLED, .PENDING_CANCEL {
+                                display: none;
+                                flex-direction: column;
+                                
+                                &.display {
+                                    display: flex;
+                                }
+                            }
+                        }
+                    }
+                }
+                .appeal-anchor {
+                    display: none;
+                    align-items: center;
+                    justify-content: flex-start;
+                    
+                    @media(max-width: 768px) {
+                        flex-direction: column;
+                        align-items: flex-start;
+                    }
+                    
+                    &.display {
+                        display: flex;
+                    }
+                    
+                    .appeal-anchor-text {
+                        margin: 0;
+                        margin-right: 0.5rem;
+                        &.appeal:before {
+                            content: attr(data-appeal-text);
+                        }
+                        &.original:before {
+                            content: attr(data-original-text);
+                        }
+                    }
+                    .appeal-anchor-link {}
+                }
+                .appeal-container {
+                    display: none;
+                    border: 1px solid #9C9C9C;
+                    border-radius: 10px;
+                    padding: 1rem;
+                    
+                    &.display {
+                        display: flex;
+                        align-items: center;
+                        gap: 1.5rem;
+                        
+                        .appeal-icon {
+                            img {}
+                        }
+                        
+                        .appeal-text-link {
+                            display: flex;
+                            flex-direction: column;
+                            align-items: flex-start;
+                            p {
+                                margin: 0;
+                            }
+                            .appeal-link {}
+                        }
+                    }
+                }
+                
+                .file-download-container {
+                    display: none;
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 0.5rem;
+                    
+                    &.display {
+                        display: flex;
+                    }
+                    
+                    a {
+                        padding-left: 0;
+                        margin-left: 0;
+                        color: #619ce3;
+                        font-size: 18px;
+                        font-weight: 600;
+                        text-transform: uppercase;
+                    }
+                }
+                .status-auth {
+                    display: none;
+                    justify-content: flex-start;
+                    gap: 3rem;
+                    
+                    &.display {
+                        display: flex;
+                    }
+                    
+                    @media (max-width: 768px) {
+                        flex-direction: column;
+                    }
+                    
+                    .atvi-login-box {
+                        display: none;
+                        flex-direction: column;
+                        border: 1px solid black;
+                        border-radius: 4px;
+                        gap: 1rem;
+                        padding: 1.5rem;
+                        margin-left: 3px;
+                        
+                        &.highlight {
+                            outline: #52b6f9 solid 3px;
+                        }
+                        
+                        &.display {
+                            display: flex;
+                        }
+                        
+                        .atvi-logo {
+                            text-align: center;
+                        }
+                        
+                        .g-recaptcha {
+                            max-width: 22rem;
+                            transform: scale(0.73);
+                            -webkit-transform: scale(0.73);
+                            transform-origin: 0 0;
+                            -webkit-transform-origin: 0 0;
+                            margin-bottom: -2rem;
+                        }
+                        
+                        .error {
+                            display: none;
+                            color: red;
+                            
+                            &.display {
+                                display: flex;
+                            }
+                        }
+                        
+                        button {
+                            background-color: #619ce3;
+                            border: 1px solid black;
+                            outline: none;
+                            color: white;
+                            font-weight: 600;
+                            padding: 1px 0.25rem;
+                            
+                            &:hover {
+                                color: black;
+                                background-color: white;
+                            }
+                            
+                            &:disabled {
+                                opacity: 0.65;
+                            }
+                        }
+                    }
+                    .divider {
+                        display: none;
+                        border-left: 1px solid black;
+                        
+                        &.display {
+                            display: flex;
+                        }
+                        
+                        @media (max-width: 768px) {
+                            border-left: none;
+                            border-bottom: 1px solid black;
+                        }
+                    }
+                    .login-button-grid {
+                        display: flex;
+                        gap: 1.5rem;
+                        flex-wrap: wrap;
+                        align-content: flex-start;
+                        
+                        @media (max-width: 768px) {
+                            justify-content: center;
+                        }
+                        
+                        .login-button {
+                            display: none;
+                            justify-content: flex-start;
+                            align-items: center;
+                            align-self: flex-start;
+                            text-transform: uppercase;
+                            color: #333;
+                            background-color: white;
+                            border: 1px solid #333;
+                            border-radius: 4px;
+                            outline: none;
+                            font-size: 1.2rem;
+                            font-weight: 600;
+                            min-width: 158px;
+                            padding: 0.3rem;
+                            
+                            &.display {
+                                display: flex;
+                            }
+                            
+                            span {
+                                background: url(https://support.activision.com/content/dam/atvi/support/privacy-portal/icons/lp-icons.png) no-repeat 0 0;
+                                background-size: 100%;
+                                width: 35px;
+                                height: 35px;
+                                margin-right: 1rem;
+                            }
+                            
+                            &.psn span {
+                                background-position: 0 3px;
+                            }
+                            &.xbl span {
+                                background-position: 0 -30px;
+                            }
+                            &.steam span {
+                                background-position: 0 -63px;
+                            }
+                            &.ubi span {
+                                background-position: 0 -398px;
+                            }
+                            &.epic span {
+                                background-position: 0 -328px;
+                            }
+                            &.bnet span {
+                                background-position: 0 -96px;
+                            }
+                            &.codm_facebook span {
+                                background-position: 0 -293px;
+                            }
+                            &.nintendo span {
+                                background-position: 0px -431px;
+                            }
+                            
+                            &:hover {
+                                background-color: #e6e6e6;
+                            }
+                            .multi-line-btn {
+                                display: flex;
+                                flex-direction: column;
+                                align-items: flex-start;
+                                font-size: 0.9rem;
+                                
+                                &.wzm {
+                                    margin-top: 3px;
+                                }
+								
+								&.xms{
+									font-size: 1.1rem;
+									line-height: 1;
+									.xbox{
+										padding-top:0.3rem;
+									}
+									.mstore{
+										border-top: 1px solid #000;
+										padding-top: 0.4rem;
+									}
+								}								
+                            }
+                            
+                            img {
+                                max-width: 140px;
+                            }
+                            
+                            &.CODM {
+                                /*padding: 0.5rem; */
+                                
+                                span {
+                                    background-position: 0 -364px;
+                                }
+                                
+                                .cod-sm-txt-logo {
+                                    width: 90px;
+                                    display: flex;
+                                    justify-content: flex-start;
+                                    
+                                    img {
+                                        width: 70%;
+                                    }
+                                }
+                            }
+                            &.WZM span {
+                                background: url(https://support.activision.com/content/dam/atvi/support/privacy-portal/icons/wzm-icon.png) no-repeat 0 0;
+                                filter: invert(1);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        
+        .hwc-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 2rem;
+            margin-bottom: 1rem;
+            
+            @media( max-width: 768px) {
+                flex-direction: column;
+                align-items: center;
+                
+                .hwc {
+                    justify-content: center;
+                    align-items: center;
+                    text-align: center;
+                    max-width: 80%;
+                }
+            }
+            
+            .hwc {
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-start;
+                gap: 1.25rem;
+                max-width: 40%;
+                
+                @media( max-width: 768px) {
+                    justify-content: center;
+                    text-align: center;
+                    max-width: 80%;
+                }
+                
+                &.center-content {
+                    align-items: center;
+                    
+                    div {
+                        max-width: 330px;
+                    }
+                }
+                
+                h3 {
+                    margin-top: 0;
+                }
+                
+                input {
+                    padding: 0.75rem;
+                    width: 100%;
+                    max-width: 330px;
+                }
+                
+                button {
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    background-color: #2C2C2C;
+                    color: white;
+                    font-size: 1rem;
+                    border: none;
+                    outline: none;
+                    padding: 2rem;
+                    width: 100%;
+                    max-width: 330px;
+                    font-size: 15px;
+                    
+                    &:disabled {
+                        opacity: 0.65;
+                    }
+                }
+            }
+            
+            .hwc-complete {
+                display: none;
+                max-width: 40%;
+                
+                @media( max-width: 768px) {
+                    text-align: center;
+                    max-width: 80%;
+                }
+
+                &.display {
+                    display: flex;
+                }
+            }
+        }
+        
+        .bottom-text {
+            margin: 3rem 0;
+        }
+    }
+    
+    .horizontal-divider {
+        width: 100%;
+        border-bottom: 1px solid black;
+        margin: 50px 0;
+        
+        @media( max-width: 768px) {
+            margin: 30px 0;
+        }
+    }
+    .vertical-divider {
+        border-right: 1px solid black;
+        
+        p {
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        @media( max-width: 768px) {
+            border: none;
+            p {
+                display: flex;
+            }
+        }
+    }
+}
+}

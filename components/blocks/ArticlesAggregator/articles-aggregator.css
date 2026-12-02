@@ -1,0 +1,21 @@
+@scope (html:has(.articles-aggregator)) {
+.prod-list-links div.inactive {
+  display: none;
+}
+.product-2k16 .prod-list-links a.active {
+  background-color: #9c9c9c;
+}
+.product-2k16 .prod-list-links ul.pagination {
+  display: block;
+}
+
+@media (max-width: 500px) {
+  .product-2k16 .prod-list-links ul.pagination li.d-o {
+    display: none;
+  }
+  .product-2k16 .prod-list-links ul.pagination li.next,
+  .product-2k16 .prod-list-links ul.pagination li.prev {
+    width: 50%;
+  }
+}
+}

@@ -1,0 +1,39 @@
+@scope (html:has(.privacy-banner)) {
+.new-sso-login, .new-sso-signUp {
+    display: none !important;
+}
+
+.privacy-header {
+        background-color: white;
+        background-position: top left;
+        background-size: cover;
+        background-repeat: no-repeat;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        min-height: 265px;
+
+        @media(max-width: 768px) {
+            background-position: center center;
+            min-height: 150px;
+        }
+
+        #pageData {
+            display: flex;
+            align-items: center;
+
+            @media(max-width: 768px) {
+                justify-content: center;
+            }
+
+            .header-image {
+                max-width: 504px;
+                
+                @media(max-width: 768px) {
+                    max-width: 300px;
+                }
+            }
+        }
+}
+}

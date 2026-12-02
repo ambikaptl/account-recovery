@@ -1,0 +1,32 @@
+@scope (html:has(.status-onlineservices)) {
+#noIssuesMessage {
+	padding-top: 30px;
+}
+.text-align-center {
+	text-align: center;
+}
+.maintenanceBox li {
+    list-style: none;
+    padding-bottom: .5em;
+    margin-bottom: .5em;
+    border-bottom: 1px solid #454340;
+}
+.maintenanceBox__title {
+    color: white;
+}
+.maintenanceBox__group {
+    margin: .2em 0;
+}
+.maintenanceBox--term {
+    font-weight: bold;
+    color: white;
+    font-size: 90%;
+}
+.maintenanceBox--data {
+	color: #9d9d9d;
+	font-size: 90%;
+}
+.maintenanceBox--data span{
+	color: #ffffff;
+}
+}

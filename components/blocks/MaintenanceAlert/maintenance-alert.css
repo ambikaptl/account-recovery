@@ -1,0 +1,85 @@
+@scope (html:has(.maintenance-alert)) {
+.blog-post-container a {
+  text-decoration: none;
+}
+.maintenance-alert-block {
+  padding: 0px;
+  display: inline-block;
+  width: 100%;
+  font-size: 20px;
+  font-weight: 600;
+  /*background-color: #de371b;*/
+  background-color: #3e9fca;
+}
+.maintenance-alert-block a:hover {
+  color: #fff;
+  text-decoration: none;
+}
+.maintenance-alert-section-header {
+  font-size: 20px;
+  font-weight: 600;
+  padding: 5px 0;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.maintenance-alert-section {
+  /*background-color: #de371b;*/
+  background-color: #3e9fca;
+}
+.maintenance-alert-block p {
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 10px 0 0 0;
+}
+.maintenance-alert-block .amb p {
+  display: block;
+}
+.maintenance-alert-block.amb p:hover {
+  cursor: pointer;
+}
+.maintenance-alert-block.amb-off p {
+  display: none;
+}
+.maintenance-alert-block .maintenance-alert a:link {
+  text-decoration: none;
+}
+#maintenance-alert a {
+  color: #fff;
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 11px;
+  text-transform: uppercase;
+  text-decoration: underline;
+}
+#maintenance-alert p a:hover {
+  text-decoration: none;
+}
+/*.maintenance-alert-section > div.container {
+ 	position: relative;
+    max-width: 90%;
+}
+.maintenance-alert-section > div.container > .maintenance-alert-block{
+    display:none;
+}
+.maintenance-alert-block p {
+}
+.maintenance-alert-section  .glyphicon {
+    position: absolute;
+    top: 9px;
+    opacity: 0.7;
+    color: #fff;
+    font-size: 18px;
+}
+.maintenance-alert-section  .glyphicon:hover {
+	cursor: pointer;
+}
+.glyphicon.prev-alert {
+    right: auto;
+    left: -3px;
+}
+.next-alert {
+    right: 0px;
+}
+*/
+}

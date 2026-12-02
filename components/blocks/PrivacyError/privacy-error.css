@@ -1,0 +1,57 @@
+@scope (html:has(.privacy-error)) {
+.privacy-error {
+    display: flex;
+    justify-content: center;
+    padding: 6rem 4rem;
+    background-color: white;
+    width: 100%;
+    min-height: 200px;
+
+    &:has(.provider-error.car.display) {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .error-message {
+        text-align: center;
+        max-width: 920px;
+        color: black;
+        display: none;
+        margin-bottom: 36px;
+
+        &.display {
+            display: block;
+        }
+
+        &.car {
+            font-weight: 600;
+        }
+    }
+    .provider-error {
+        display: none;
+        font-size: 20px;
+        max-width: 920px;
+        text-align: center;
+        color: black;
+        
+        &.display {
+            display: flex;
+
+            &.car {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+                
+                p {
+                    text-align: left;
+                }
+
+                a {
+                    color: black;
+                    text-decoration: underline;
+                }
+            }
+        }
+    }
+}
+}

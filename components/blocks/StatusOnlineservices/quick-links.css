@@ -1,0 +1,33 @@
+@scope (html:has(.status-onlineservices)) {
+.m-o {
+    display: none;
+}
+.d-o {
+    display: block;
+}
+.ql ul {
+    padding: 15px;
+}
+.ql ul li {
+    margin-bottom: 10px;
+}
+.ql ul li a {
+    color: #DADADA;
+    text-decoration: underline;
+    font-size: 14px;
+}
+.ql ul li a:hover {
+    color: #FFF;
+}
+.ql ul li:last-child {
+    margin-bottom: 0;
+}
+@media only screen and (max-width: 992px) {
+    .m-o {
+        display: block;
+    }
+    .d-o {
+        display: none;
+    }
+}
+}

@@ -1,0 +1,19 @@
+@scope (html:has(.contact-us-banner)) {
+.contact-us-banner {
+    background: white;
+}
+
+div.contact-us-2k17 h1{
+  font-weight: 300;
+  margin-top: 170px;
+  color: #FFF;
+}
+
+div.contact-us-2k17 .banner{
+  background-color:#000;
+  background-repeat:no-repeat;
+  background-position:center 30%;
+  background-size:cover;  
+  height: 240px;
+}
+}

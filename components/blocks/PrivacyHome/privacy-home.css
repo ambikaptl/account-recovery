@@ -1,0 +1,759 @@
+@scope (html:has(.privacy-home)) {
+.privacy-home {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 16px;
+    background-color: white;
+    padding: 5rem;
+    
+    @media(max-width: 768px) {
+        padding: 2rem;
+    }
+    
+    .codm-modal, .wzm-modal {
+        display: none;
+        justify-content: center;
+        align-items: center;
+        position: fixed;
+        background-color: rgba(0, 0, 0, 0.6);
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        z-index: 99999;
+        
+        &.open {
+            display: flex;
+        }
+        
+        .modal-box {
+            display: flex;
+            position: relative;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+            background-color: white;
+            border-radius: 4px;
+            padding: 4rem;
+            max-width: 100%;
+            
+            &.wzm {
+                max-width: 700px;
+                overflow-y: auto;
+                display: block;
+                text-align: center;
+              
+                p{
+                    text-align: left;
+                    margin: 20px 0;
+                }
+              
+                .hr-content{
+                    width: 330px;
+                    margin: 30px auto;
+                  
+                    p {
+                        max-width: none;
+                        text-align: center;
+                    }
+                }
+            }
+            
+            @media(max-width: 768px) {
+                padding-left: 1rem;
+                padding-right: 1rem;
+                
+                &.wzm {
+                    width: 100%;
+                    height: 100%;
+                    justify-content: flex-start;
+                    max-width: 100%;
+                    padding: 3rem;
+                    overflow: auto;
+                }
+            }
+            
+            .bold {
+                font-weight: 700;
+            }
+            
+            .close-modal, .wzm-close-modal {
+                position: absolute;
+                top: 2rem;
+                right: 2rem;
+                width: 1.5rem;
+                max-width: 1.5rem;
+                height: 1.5rem;
+                max-height: 1.5rem;
+                cursor: pointer;
+            }
+            
+            .codm-logo{
+                width: 140px;
+                margin-bottom: 2rem;
+            }
+          
+            .wzm-logo {
+                width: 140px;
+                margin-bottom: 3rem;
+            }
+            
+            .hr-content {
+                position: relative;
+                text-align: center;
+                margin: 12px 0;
+                
+                p {
+                    margin: 0 auto;
+                    max-width: 75%;
+                }
+                
+                &:before, &:after {
+                    content:" ";
+                    height: 1px;
+                    width: 20px;
+                    background: #000000;
+                    display: block;
+                    position: absolute;
+                    top: 50%;
+                }
+                
+                &:before {
+                    left: 0;
+                }
+                &:after {
+                    right: 0;
+                }
+            }
+            
+            .input-holder {
+                display: flex;
+                width: 100%;
+                position: relative;
+                align-items: center;
+
+                .label-container {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    
+                    label {
+                        margin-bottom: 0;
+                        font-weight: 400;
+                    }
+                    
+                    .tooltip-icon {
+                        margin-bottom: 2px;
+                    }
+                }
+                
+                input {
+                    width: 100%;
+                    padding: 0.5rem;
+                }
+                .tooltip-icon {
+                    position: absolute;
+                    right: 1.5rem;
+                    cursor: pointer;
+                    
+                    &.wzm {
+                        position: static;
+                    }
+                    
+                    .tooltip-box {
+                        --padding-gap: 1rem;
+                        display: none;
+                        position: absolute;
+                        flex-direction: column;
+                        gap: var(--padding-gap);
+                        background-color: #667184;
+                        color: white;
+                        box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.8);
+                        transform: translate(-103%, -50%);
+                        z-index: 99999;
+                        
+                        &:after {
+                          content: "";
+                          position: absolute;
+                          top: 50%;
+                          left: 100%;
+                          margin-bottom: -10px;
+                          border-width: 10px;
+                          border-style: solid;
+                          border-color: transparent transparent transparent #667184;
+                        }
+                        
+                        span, img {
+                            padding-left: var(--padding-gap);
+                            padding-right: var(--padding-gap);
+                            max-width: 750px;
+                        }
+                        
+                        .tooltip-title {
+                            background-color: #ffea20;
+                            color: black;
+                            padding-top: var(--padding-gap);
+                            padding-bottom: var(--padding-gap);
+                        }
+                    }
+                    
+                    .hover-icon {
+                        height: 1.5rem;
+                    }
+                    
+                    &:hover {
+                        .tooltip-box {
+                            display: flex;
+                        }
+                    }
+                }
+            }
+            
+            .error {
+                display: none;
+                width: 90%;
+                margin-top: -10px;
+                color: #FF4F15;
+                
+                @media(max-width: 768px) {
+                    width: 100%;
+                }
+                
+                p {
+                    margin: 0;
+                }
+                
+                &.display {
+                    display: flex;
+                }
+            }
+            
+            .g-recaptcha {
+                @media(max-width: 768px) {
+                    max-width: 100%;
+                }
+            }
+            
+            button {
+                background-color: #474647;
+                border: none;
+                border-radius: 4px;
+                outline: none;
+                color: white;
+                font-weight: 600;
+                padding: 1rem 4rem;
+                min-width: 230px;
+
+                &.close-and-atvi {
+                    background-color: transparent;
+                    border: 1px solid #333333;
+                    border-radius: 5px;
+                    padding: 1rem;
+                    min-width: 168px;
+                    
+                    img {
+                        width: 84px;
+                    }
+
+                    &:hover {
+                        background-color: #e6e6e6;
+                    }
+                }
+                
+                &.wzm {
+                    background-color: #2C2C2C;
+                    border-radius: 0;
+                    
+                    @media(max-width: 768px) {
+                        width: 100%;
+                    }
+                    
+                    p {
+                        margin: 0;
+                    }
+                }
+                
+                &:disabled {
+                    opacity: 0.65;
+                }
+            }
+        }
+    }
+  
+    .wzm-modal .modal-box{
+      
+        button.close-and-atvi{
+            margin: 20px 0;
+        }
+        .input-holder .tooltip-icon .tooltip-box{
+            transform: translate(-13%, -101.9%);
+          
+            @media(max-width: 768px) {
+                    transform: translate(-31%, -103.8%);
+            }
+          
+            &::after{
+                position: absolute;
+                top: 102.2%;
+                left: 14.2%;
+                transform: translateX(-50%);
+                margin-top: -10px;
+                border-width: 10px;
+                border-style: solid;
+                border-color: #667184 transparent transparent transparent;
+              
+                @media(max-width: 768px) {
+                    top: 103.6%;
+                    left: 33.9%;
+                }     
+            }
+        }
+    }
+
+    .home-container {
+        display: flex;
+        flex-direction: column;
+        gap: 3rem;
+        width: 100%;
+        .accordion {
+            display: flex;
+            flex-direction: column;
+            max-width: 920px;
+            margin: 0 auto;
+            
+            &.panel {
+                box-shadow: none;
+                border: none;
+                border-radius: 0;
+            }
+            
+            @media(max-width: 768px) {
+                max-width: 100%;
+            }
+            
+            a:hover {
+                text-decoration: none;
+            }
+            a:focus-visible{
+                outline: 2px solid #0862AF;
+                outline-offset: 2px;
+                border-radius: 2px;
+            }
+            .accordion-button {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                background: linear-gradient(to bottom, #474647 0%, #2a2a2a 100%);
+                color: white;
+                padding: 2rem;
+                border-radius: 4px;
+                cursor: pointer;
+                .accordion-icon {
+                    width: 6rem;
+                    height: 6rem;
+                    margin-right: 3rem;
+                    
+                    @media(max-width: 768px) {
+                        margin-right: 0.5rem;
+                    }
+                    
+                    img {
+                        width: 100%;
+                    }
+                }
+                .accordion-title {
+                    display: flex;
+                    flex-direction: column;
+                    max-width: 275px;
+                    
+                    .title-main {
+                        font-size: 22px;
+                        font-weight: 600;
+                    }
+                    .title-sub {
+                        font-size: 13px;
+                        color: #fbf13e;
+                    }
+                }
+            }
+            .collapsed-content {
+                display: flex;
+                flex-direction: column;
+                gap: 2rem;
+                width: 95%;
+                margin: 0 auto;
+                overflow: hidden;
+                height: 0;
+                padding-top: 1rem;
+                
+                &.in {
+                    height: auto;
+                }
+                
+                .text-content {
+                    margin: 2.2rem 0;
+                    
+                    p {
+                        padding-bottom: 0.5rem;
+                    }
+                    
+                    ul {
+                        list-style-type: disc;
+                        font-weight: 300;
+                        
+                        li {
+                            margin-left: 1.5rem;
+                        }
+                    }
+                }
+                
+                &.case-status {
+                    gap: 0;
+                    
+                    p {
+                        padding-bottom: 0;
+                        margin-bottom: 0;
+                    }
+                }
+                
+                .login-flex {
+                    display: flex;
+                    justify-content: space-between;
+                    gap: 3rem;
+                    margin-bottom: 5rem;
+                    
+                    @media (max-width: 768px) {
+                        flex-direction: column;
+                    }
+                    
+                    .atvi-login-box {
+                        display: flex;
+                        flex-direction: column;
+                        border: 1px solid black;
+                        border-radius: 4px;
+                        gap: 1rem;
+                        padding: 1.5rem;
+                        margin-left: 3px;
+                        
+                        &.highlight {
+                            outline: #52b6f9 solid 3px;
+                        }
+                        
+                        .atvi-logo {
+                            text-align: center;
+                        }
+                        
+                        .g-recaptcha {
+                            max-width: 22rem;
+                            transform: scale(0.73);
+                            -webkit-transform: scale(0.73);
+                            transform-origin: 0 0;
+                            -webkit-transform-origin: 0 0;
+                            margin-bottom: -2rem;
+                        }
+                        
+                        .error {
+                            display: none;
+                            color: red;
+                            
+                            &.display {
+                                display: flex;
+                            }
+                        }
+                        
+                        button {
+                            background-color: #619ce3;
+                            border: none;
+                            outline: none;
+                            color: white;
+                            font-weight: 600;
+                            padding: 1px 0.25rem;
+                            
+                            &:disabled {
+                                opacity: 0.65;
+                            }
+                        }
+                    }
+                    .divider {
+                        border-left: 1px solid black;
+                        
+                        @media (max-width: 768px) {
+                            border-left: none;
+                            border-bottom: 1px solid black;
+                        }
+                    }
+                    .login-button-grid {
+                        display: flex;
+                        gap: 1.5rem;
+                        flex-wrap: wrap;
+                        align-content: flex-start;
+                        
+                        
+                        @media(max-width: 768px) {
+                            justify-content: center;
+                        }
+                        
+                        .login-button {
+                            display: flex;
+                            justify-content: flex-start;
+                            align-items: center;
+                            align-self: flex-start;
+                            text-transform: uppercase;
+                            color: #333;
+                            background-color: white;
+                            border: 1px solid #333;
+                            border-radius: 4px;
+                            outline: none;
+                            font-size: 1.2rem;
+                            font-weight: 600;
+                            min-width: 158px;
+                            padding: 0.3rem;
+                            
+                            @media (max-width: 768px) {
+                                width: 100%;
+                            }
+                            
+                            span {
+                                background: url(https://support.activision.com/content/dam/atvi/support/privacy-portal/icons/lp-icons.png) no-repeat 0 0;
+                                background-size: 100%;
+                                width: 35px;
+                                height: 35px;
+                                margin-right: 1rem;
+                            }
+                            
+                            &.psn span {
+                                background-position: 0 3px;
+                            }
+                            &.xbl span {
+                                background-position: 0 -30px;
+                            }
+                            &.steam span {
+                                background-position: 0 -63px;
+                            }
+                            &.ubi span {
+                                background-position: 0 -398px;
+                            }
+                            &.epic span {
+                                background-position: 0 -328px;
+                            }
+                            &.bnet span {
+                                background-position: 0 -96px;
+                            }
+                            &.na span {
+                                background-position: 0 -430px;
+                            }
+                            &.codm_facebook span {
+                                background-position: 0 -293px;
+                            }
+                            
+                            &:hover {
+                                background-color: #e6e6e6;
+                            }
+                            
+                            &:focus-visible{
+                                outline: 2px solid #0862AF;
+                                outline-offset: 2px;
+                                border-radius: 2px;
+                                background-color: #E6E6E6;
+                            }
+                            
+                            .multi-line-btn {
+                                display: flex;
+                                flex-direction: column;
+                                align-items: flex-start;
+                                font-size: 0.9rem;
+                                
+                                &.wzm {
+                                    margin-top: 3px;
+                                }
+								&.xms{
+									font-size: 1.1rem;
+									line-height: 1;
+									.xbox{
+										padding-top:0.3rem;
+									}
+									.mstore{
+										border-top: 1px solid #000;
+										padding-top: 0.4rem;
+									}
+								}
+                            }
+                            
+                            img {
+                                max-width: 140px;
+                            }
+                            
+                            &.CODM {
+                                padding: 0.5rem;
+                                
+                                span {
+                                    background-position: 0 -364px;
+                                }
+                                
+                                .cod-sm-txt-logo {
+                                    width: 90px;
+                                    display: flex;
+                                    justify-content: flex-start;
+                                    
+                                    img {
+                                        width: 70%;
+                                    }
+                                }
+                            }
+                            &.WZM span {
+                                background: url(https://support.activision.com/content/dam/atvi/support/privacy-portal/icons/wzm-icon.png) no-repeat 0 0;
+                                filter: invert(1);
+                            }
+                        }
+                    }
+                }
+                
+                .select-container {
+                    display: flex;
+                    justify-content: center;
+                    align-items: flex-start;
+                    gap: 1rem;
+                    width: 100%;
+                    
+                    &.hidden {
+                        display: none;
+                    }
+                    
+                    .required-indicator {
+                        color: red;
+                    }
+                    .custom-select {
+                        display: flex;
+                        align-items: center;
+                        position: relative;
+                        border: 1px solid #2a2a2a;
+                        color: #2a2a2a;
+                        border-radius: 4px;
+                        font-size: 14px;
+                        cursor: pointer;
+                        line-height: 1.1;
+                        background-color: #ffffff;
+                        min-width: 445px;
+                        
+                        
+                        @media(max-width: 768px) {
+                            min-width: 95%;
+                        }
+
+                        select {
+                            appearance: none;
+                            background-color: transparent;
+                            border: none;
+                            outline: none;
+                            padding: 1.25rem 1.25rem;
+                            cursor: pointer;
+                            margin: 0;
+                            width: 100%;
+                            z-index: 1;
+                            &:focus-visible{
+                                outline: 2px solid #0862AF;
+                                outline-offset: 2px;
+                                border-radius: 2px;
+                            }
+                        }
+                        
+                        span {
+                            position: absolute;
+                            right: 20px;
+                            width: 8px;
+                            height: 8px;
+                            top: 44%;
+                            margin-top: -4px;
+                            color: #2a2a2a;
+                            z-index: 0;
+                        }
+                    }
+                }  
+                
+                .terms-conditions {
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    text-align: center;
+                    
+                    input {
+                        margin-right: 1.5rem;
+                        transform: scale(1.3);
+                        margin-top: 0;
+                    }
+                    
+                    label {
+                        display: inline-block;
+                        font-weight: 400;
+                        margin-bottom: -3px;
+                        
+                        @media(max-width: 768px) {
+                            max-width: 75%;
+                        }
+                    }
+                }
+                
+                .proceed-button {
+                    border: none;
+                    outline: none;
+                    width: 100%;
+                    padding: 1.5rem;
+                    background: linear-gradient(to bottom, #474647 0%, #2a2a2a 100%);
+                    color: white;
+                    margin-top: 4rem;
+                    max-width: 865px;
+                    margin-bottom:5px;
+                    margin-left: 5px;
+                    
+                    &:disabled {
+                        opacity: 0.2;
+                    }
+                    &:focus-visible{
+                        outline: 2px solid #0862AF;
+                        outline-offset: 2px;
+                        z-index: 30;
+                    }                    
+                }
+            }
+        }
+    }
+}
+
+@media (orientation: landscape) {
+  .privacy-home .codm-modal .modal-box .input-holder #playerID~.tooltip-icon .tooltip-box {
+    transform: translate(-103%, -30%);
+
+    &::after {
+      top: 31%;
+    }
+  }
+  
+  .privacy-home .codm-modal .modal-box .input-holder #uid~.tooltip-icon .tooltip-box {
+    transform: translate(-103%, -35%);
+
+    &::after {
+      top: 36%;
+    }
+  }
+}
+
+@media (max-width: 1439px) {
+  .privacy-home .codm-modal .modal-box .input-holder .tooltip-icon .tooltip-box img {
+    max-width: 550px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .privacy-home .codm-modal .modal-box .input-holder .tooltip-icon .tooltip-box img {
+    max-width: 450px;
+  }
+}
+
+@media (max-width: 768px) {
+  .privacy-home .codm-modal .modal-box .input-holder .tooltip-icon .tooltip-box img {
+    max-width: 250px;
+  }
+}
+}

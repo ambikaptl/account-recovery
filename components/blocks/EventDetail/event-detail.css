@@ -1,0 +1,153 @@
+.event-detail .row {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* == Hero == */
+
+.event-detail .bannerBox {
+  height: 225px;
+  background-color: #000;
+  background-repeat: no-repeat;
+  background-size: cover;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+.event-detail .bannerBox .row.bannerTitle {
+  margin-top: 2%;
+}
+.event-detail .bannerTitle h1 {
+  color: white !important;
+  font-weight: 300 !important;
+  text-shadow: 1px 1px 6px #333;
+}
+
+/* == Interior content box == */
+
+.event-detail .detailContentBlock {
+  background-color: #fff;
+  padding: 30px 0;
+  min-height: 500px;
+}
+.event-detail .detailContentBlock .container,
+.event-detail .detailContentBlock .leftCol {
+  padding: 0;
+}
+
+/* == Buttons == */
+
+.event-detail .oshpBtn {
+  display: inline-block;
+  height: 42px;
+  line-height: 42px;
+  border-radius: 5px;
+  border: none;
+  padding: 0 20px;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-align: center;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+  font-size: 15px;
+}
+.event-detail .oshpBtn:hover {
+  text-decoration: none;
+}
+.event-detail .oshpBtn.back {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+.event-detail .blue,
+.event-detail .blue:hover {
+  background-color: #44a0cb;
+  color: #fff;
+}
+.event-detail .graybord,
+.event-detail .graybord:hover {
+  border: 2px solid #454340 !important;
+  line-height: 38px;
+  color: #454340;
+  background-color: white;
+  font-weight: bold !important;
+}
+.event-detail .arrowBtnBlock {
+  position: relative;
+  display: inline-block;
+  margin-left: 16px;
+}
+.event-detail .arrowBtnBlock:before {
+  content: "";
+  position: absolute;
+  right: 100%;
+  width: 0;
+  height: 0;
+  border-top: 21px solid transparent;
+  border-right: 16px solid #44a0cb;
+  border-bottom: 21px solid transparent;
+}
+
+/* == Event detail box == */
+
+.event-detail h2.eventTitle {
+  color: #1c1b1a !important;
+  font-size: 22px !important;
+}
+.event-detail .padding-2rem {
+  padding: 1.5rem 1.5rem 1.2rem;
+}
+.event-detail .background-color-medium-grey {
+  background-color: rgb(56, 56, 56);
+}
+.event-detail .color-white {
+  color: white;
+}
+
+/* == Game title / platform and event updates tables == */
+
+.event-detail .titlePlatformList.searchResults {
+  margin: 30px 0 !important;
+}
+.event-detail .titlePlatformList th {
+  border-top: none !important;
+  font-size: 14px;
+  text-transform: uppercase;
+  border-bottom: 1px solid #ddd;
+}
+.event-detail .titlePlatformList td {
+  border-top: none !important;
+  border-bottom: 1px solid #ddd;
+  font-size: 13px;
+  padding: 15px 10px !important;
+}
+.event-detail .titlePlatformList tr:last-child td {
+  border-bottom: none;
+}
+
+/* == Right column == */
+
+.event-detail .detailContentBlock .rightCol {
+  margin-top: 20px;
+}
+.event-detail .rightCol .oshpBtn {
+  width: 100%;
+  max-width: 100%;
+}
+.event-detail .rightCol h4 {
+  text-transform: uppercase;
+  font-size: 15px;
+  margin-top: 30px !important;
+  display: inline-block;
+  font-weight: bold;
+}
+
+@media (min-width: 992px) {
+  .event-detail .col-md-3 {
+    width: 25%;
+  }
+}
+
+@media only screen and (max-width: 992px) {
+  .event-detail .bannerBox {
+    height: 195px;
+  }
+}

@@ -1,0 +1,1439 @@
+@scope (html:has(.results-page-component)) {
+.ext-link{
+background-image: url(https://support.activision.com/content/dam/atvi/support/contact-us/icons/externallink.png)
+}
+
+.CodApp {
+background-image: url(https://support.activision.com/content/dam/atvi/support/contact-us/icons/contactus-mobile.png)
+
+}
+
+
+:scope[lang="fr"] .col-form-label[for="w2clanguage"], :scope[lang="fr-LU"] .col-form-label[for="w2clanguage"], :scope[lang="fr-BE"] .col-form-label[for="w2clanguage"] {
+
+    position: relative;
+    left: -41px;
+}
+.no-res-msg{
+    text-align: center;
+    color: #dedede;
+    width: 1020px;
+    max-width: 90%;
+    padding: 70px 0;
+    margin: 0 auto;
+    font-weight: 400;
+    line-height: 1.3;
+    a{
+        display: block;
+        text-decoration: underline;
+        color: #dedede;
+        margin-top: 40px;
+        font-size: 26px;
+        &:hover{
+            color: #FFF;
+        }
+    }
+}
+.col-sm-3.col-xs-12.option {
+    padding: 0;
+}
+
+.back-to-selections {
+  background:white;
+}
+
+a.back-to-comb-sel {
+    display: block;
+    padding: 15px;
+    border-radius: 4px;
+    background-color: #FFF;
+    color: #1C1B1A;
+    font-weight: 600;
+    font-size: 15px;
+    background-image: url(https://support.activision.com/content/dam/atvi/support/contact-us/icons/undo.svg);
+    background-repeat: no-repeat;
+    background-size: 22px;
+    padding-left: 45px;
+    background-position: 10px 16px;
+    text-decoration: none;
+    text-transform: uppercase;
+    border: 1px solid #DDD;
+    margin-top: 30px;
+}
+
+a.back-to-comb-sel:hover {
+  text-decoration:underline;
+
+}
+.shadow {
+    background: transparent url(https://support.activision.com/content/dam/atvi/support/contact-us/icons/shadow.png) bottom;
+    background-repeat: repeat-x;
+
+}
+
+.contact-us-landing {
+    top: 0px;
+    margin: 0 auto;
+    background: white;
+    .diff-auth{
+        display: none;
+        border: 1px solid #A4A09A;
+        text-align: center;
+        padding: 15px 20px 50px;
+        margin-top: 60px;
+        margin-bottom: 32px;
+        border-radius: 4px;
+        h2{
+			font-size: 32px;
+			margin-top: 75px;
+			font-weight: 300;
+			max-width: 660px;
+			margin: 75px auto 0;
+			line-height: 1.3;
+        }
+        h3{
+			font-size: 18px;
+			line-height: 1.3;
+			max-width: 520px;
+			margin-left: auto;
+			margin-right: auto;
+        }
+        p{
+            font-weight: 300;
+            font-size: 16px;
+            max-width: 570px;
+            margin: 20px auto 0;
+			a{
+				color: #333;
+				text-decoration: underline;
+			}
+        }
+        div{
+            a{
+                display: inline-block;
+                border: 1px solid #0E0B07;
+                padding: 15px 0;
+                width: 260px;
+                height: 52px;
+                color: #0E0B07;
+                margin-top: 30px;
+                &:first-child{
+                    margin-right: 20px;
+                }
+                &:hover{
+                    text-decoration: none;
+                    color: #FFFFFF;
+                    background-color: #0E0B07;
+                }
+            }
+        }
+    }
+    .container.back-cont,
+	.contact-us-top-modual.shadow,
+	.cu-footer,
+	.other-options{
+		display: none;
+	}
+}
+
+.contact-us-landing.results .results-head {
+    padding: 12px 0 43px;
+}
+
+.back-to-selections .contact-us-top-modual .modual-txt {
+    padding-top: 25px;
+    padding-bottom: 25px;
+}
+
+.results-head h3 {
+    font-weight: 300;
+    font-size: 32px;
+    color: #1C1B1A;
+}
+
+#modual-txt.logged-in, #modual-txt.logged-out {
+  display:none;
+}
+
+#modual-txt.logged-in.show-text, #modual-txt.logged-out.show-text {
+  display:block;
+
+}
+
+
+
+.article-opt-block.chat-window-open {
+    display: none;
+}
+
+
+ .contact-us-landing .article-opt-block.chat-window-open h3.greyed-out, .article-opt-block.chat-window-open p.greyed-out {
+    color: #a4a09a;
+
+}
+
+#main-solution .greyed-out {
+    text-decoration: none;
+    cursor: default;
+}
+
+
+#contact-us-options-modual .chat-window-open .contact-opt-block h4.greyed-out, #contact-us-options-modual .chat-window-open .contact-opt-block p.greyed-out {
+    color:  #a4a09a;
+
+}
+
+.chat-window-open.greyed-out {
+    display: none;
+}
+
+.chat-window-open a {
+    text-decoration: none;
+}
+
+.contact-form .form-group.row.form-end > div{
+    text-align: center;
+}
+
+
+@media (min-width: 768px) and (max-width:992px) {
+  iframe#ambframe {
+    height: 188px;
+}
+}
+
+ @media (max-width: 768px){
+
+
+        .contact-us-landing.results .results-head {
+           padding-left:15px;
+            padding-right:15px;
+
+        }
+
+
+    .contact-us-landing .contact-us-mid-modual .modual-txt:nth-child(odd) {
+    padding-left: 0;
+}
+
+
+}    
+
+@media (max-width: 575px){
+    .contact-us-landing .diff-auth {
+        margin-top: 40px;
+        padding-bottom: 28px;
+        h2{
+            margin-top: 35px;
+            font-size: 26px;
+        }
+        h3{
+            font-size: 16px;
+        }
+        div{
+            a{
+                display: block;
+                margin: 25px auto;
+                &:first-child{
+                    margin: 25px auto;
+                }
+            }
+        }
+    }
+}
+
+.other-options {
+ background:#fff;
+
+}
+
+
+.container.contact-us-mid-modual.other-options {
+    margin-bottom: 50px;
+    margin-top: 20px;
+}
+
+.contact-us-landing.results .res-subhead {
+    padding: 0;
+    margin-bottom: 30px;
+}
+
+.contact-us-landing .contact-us-mid-modual h2 {
+    color: #1C1B1A;
+    font-size: 23px;
+}
+
+
+.contact-us-landing .contact-us-mid-modual .modual-txt:nth-child(even) {
+    padding-right: 35px;
+}
+
+
+.contact-us-landing .contact-us-mid-modual .modual-txt:nth-child(odd) {
+    padding-left: 35px;
+}
+
+
+.contact-us-landing .contact-us-mid-modual .modual-txt {
+    padding-bottom: 5px;
+    margin-bottom: 25px;
+    padding-left: 0;
+}
+
+.article-opt-block {
+    display: block;
+    overflow: hidden;
+    padding-top: 0px;
+    p {
+        font-size: 16px;
+        font-weight:lighter;
+    }
+}
+
+.contact-us-landing .article-opt-block h3 {
+    color: #44a0cb;
+    font-size: 22px;
+    font-weight:300;
+    &.off {
+        text-decoration: none;
+        color: #1C1B1A;
+    }
+}
+
+#contact-us-banner-bottom {
+   background: rgba(0, 0, 0, 0) url(https://support.activision.com/content/dam/atvi/support/contact-us/background_images/trending_bg.jpg) no-repeat scroll center 30% / cover;
+    background-size: cover;
+    min-height: 370px;
+    height: 482px;
+    width: 100%;
+    height: 100%;
+    padding-top: 0;
+    display: block;
+}
+
+#contact-us-options-modual {
+    padding-top: 40px;
+    h3 {
+        color: #FFF;
+        padding-left: 0;
+        margin-bottom: 20px;
+        font-size: 19px;
+    }
+    h4 {
+        color: #44a0cb;
+        font-size: 16px;
+        line-height: 16px;
+        font-weight: unset;
+    }
+    p {
+        color: #a4a09a;
+        font-size: 15px;
+        padding-right: 52px;
+        font-weight: lighter;
+    }
+    .contact-us-landing h3 {
+        font-weight: 300;
+        font-size: 32px;
+        color: #1C1B1A;
+    }
+}
+
+.contact-us-landing .contact-us-top-modual .modual-txt.first-option:hover h3 {
+    text-decoration: underline;
+    cursor: pointer;
+}
+.contact-us-landing .contact-us-top-modual .modual-txt.first-option:hover {
+    h3.off, h3.disabled {
+        text-decoration: none;
+        cursor: default;
+    }
+}
+
+.main-ico {
+    display: inline-block;
+    float: left;
+    width: 60px;
+    height: 60px;
+    margin-top: 22px;
+    margin-right: 20px;
+    background-repeat: no-repeat;
+    background-size: 100%;
+    &.ticket {
+      background-image: url(https://support.activision.com/content/dam/atvi/support/contact-us/icons/contact-option-icons-sm.png);
+      background-position: 0 -343px;
+    }
+    &.warranty {
+      background-image: url(https://support.activision.com/content/dam/atvi/support/contact-us/icons/contact-option-icons-sm.png);
+      background-position: 0 -481px;
+    }
+    &.off {
+        background-image: url(https://support.activision.com/content/dam/atvi/support/contact-us/icons/contact-option-icons-sm-offline.png);
+    }
+    &.community {
+      background-image: url(https://support.activision.com/content/dam/atvi/support/contact-us/icons/contact-option-icons-sm.png);
+      background-position: 0 0;
+    }    
+    &.product {
+    	background-image: url(https://support.activision.com/content/dam/atvi/support/contact-us/icons/contact-option-icons-sm.png);
+    	background-position: 0 -750px;
+    }
+    &.ext-link{
+        background-image: url(https://support.activision.com/content/dam/atvi/support/contact-us/icons/externallink.png)
+    }
+
+    &.CodApp {
+        background-image: url(https://support.activision.com/content/dam/atvi/support/contact-us/icons/externallink.png)
+    }
+    &.warning {
+        background-image: url(https://support.activision.com/content/dam/atvi/support/contact-us/icons/warning_icon.png);    
+    }
+    &.backup-code {
+        background-image: url(https://support.activision.com/content/dam/atvi/support/contact-us/icons/resend.png);    
+    }
+  }
+
+.article-icon {
+    display: inline-block;
+    float: left;
+    width: 50px;
+    height: 50px;
+    margin-top: 22px;
+    margin-right: 20px;
+    background-repeat: no-repeat;
+    background-size: 100%;
+    &.ticket {
+      background-image: url(https://support.activision.com/content/dam/atvi/support/contact-us/icons/contact-option-icons-sm.png);
+      background-position: 0 -285px;
+    }
+    &.warranty {
+      background-image: url(https://support.activision.com/content/dam/atvi/support/contact-us/icons/contact-option-icons-sm.png);
+      background-position: 0 -456px;
+    }
+    &.off {
+        background-image: url(https://support.activision.com/content/dam/atvi/support/contact-us/icons/contact-option-icons-sm-offline.png);
+    }
+    &.community {
+      background-image: url(https://support.activision.com/content/dam/atvi/support/contact-us/icons/contact-option-icons-sm.png);
+      background-position: 0 0;
+    }   
+  }
+
+.mini-icons{
+    display: inline-block;
+    float: left;
+    width: 24px;
+    height: 24px;
+    margin-top: 10px;
+    margin-right: 10px;
+    background-repeat: no-repeat;
+    background-size: 100%;
+    background-image: url(https://support.activision.com/content/dam/atvi/support/contact-us/icons/contact-option-icons-sm.png);
+    &.ticket {
+    background-position: 0px -137px;
+    }
+    &.online-services {
+        background-position: 0 -275px;
+    }
+    &.product {
+		background-position: 0 -300px;
+    }
+    &.warranty {
+        background-image: url(https://support.activision.com/content/dam/atvi/support/contact-us/icons/contact-option-icons-sm.png);
+        background-position: 0 -554px;
+    }
+    &.article {
+        background-image: url(https://support.activision.com/content/dam/atvi/support/contact-us/icons/arctile-icon-xs.png);
+        background-position: 0 0px;
+    }
+    &.warning {
+        background-image: url(https://support.activision.com/content/dam/atvi/support/contact-us/icons/warning_icon.png);
+        background-position: 0 0px;
+    }
+    &.off {
+        background-image: url(https://support.activision.com/content/dam/atvi/support/contact-us/icons/contact-option-icons-sm-offline.png) !important;
+    }
+    &.community {
+    	background-position: 0px 0;
+    }
+    &.ext-link{
+        background-image: url(https://support.activision.com/content/dam/atvi/support/contact-us/icons/externallink.png)
+    }
+
+    &.CodApp {
+        background-image: url(https://support.activision.com/content/dam/atvi/support/contact-us/icons/externallink.png)
+    }
+}
+
+.contact-opt-block {
+    display: block;
+    overflow: hidden;
+    padding-top: 0px;
+    max-height: 160px;
+    margin-bottom: 19px;
+}
+
+#contact-us-banner-bottom .contact-opt-block,.main-ico.ticket,.mini-icons.ticket {
+    cursor: pointer;
+}
+
+/*create ticket css*/
+
+#create-ticket {
+  display:none;
+}
+
+#create-ticket.show-ticket {
+    display:block;
+}
+
+.web-tix-form-cont {
+    padding: 15px 0 25px;
+    overflow: hidden;
+    font-weight: 300;
+    border-bottom: 1px solid #CCCCCC;
+    /* max-height: 600px; */
+    /* margin: 0 -15px; */
+    div.subhead{
+        text-align: center;
+        font-size: 16px;
+    }
+}
+
+
+div.collapsing-form-cont {
+    position: relative;
+    width: 1080px;
+    margin: 0 auto;
+}
+
+
+div.ticket-form.close-btn, .thanks-toggle, .failure-toggle, div.backup-codes-form.close-btn {
+    background: url(https://support.activision.com/content/dam/atvi/support/contact-us/icons/form-close-btn.png) no-repeat;
+    width: 45px;
+    height: 40px;
+    cursor: pointer;
+    position: absolute;
+    right: 0;
+    z-index: 1;
+    background-position: center right;
+}
+
+
+.web-tix-form-cont form {
+    width: 746px;
+    margin: 0 auto;
+    display: flow-root;
+}
+
+
+.web-tix-form-cont h3 {
+    font-weight: 300;
+    font-size: 32px;
+    color: #1C1B1A;
+    text-align: center;
+    margin: 0 0 20px;
+}
+
+
+.web-tix-form-cont h4 {
+    font-size: 16px;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.web-tix-form-cont h5 {
+    font-weight: 700;
+    font-size: 18px;
+    color: #000;
+    margin: 0 0 16px;
+    text-transform: uppercase;
+}
+
+
+.form-control {
+
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.075) inset;
+    color: #999;
+    display: block;
+    font-size: 14px;
+    height: 34px;
+    line-height: 1.42857;
+    padding: 6px 12px;
+    transition: border-color 0.15s ease-in-out 0s, box-shadow 0.15s ease-in-out 0s;
+    width: 100%;
+
+}
+
+
+.web-tix-form-cont .form-group {
+    margin-bottom: 15px;
+}
+.form-end {
+    justify-content: center;
+}
+
+.web-tix-form-cont .row {
+    margin: 0 0 40px;
+}
+
+
+.web-tix-form-cont .col-xs-1 {
+    width: 21%;
+}
+
+.web-tix-form-cont .col-form-label {
+    padding: 0;
+    text-align: left;
+    margin-bottom: 0;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 2.5;
+    white-space: nowrap;
+    width: 100%;
+}
+
+
+.web-tix-form-cont .col-xs-2 {
+    width: 53%;
+    margin-left: 3%;
+}
+
+.web-tix-form-cont .custom-pad {
+    padding: 0;
+}
+
+.web-tix-form-cont .form-control {
+    background-color: transparent;
+    border: 1px solid #a09a9a;
+    font-weight: 300;
+    color: rgb(51, 51, 51);
+}
+
+
+.form-control:focus {
+    border-color: #66afe9;
+    outline: 0;
+    -webkit-box-shadow: inset 0 1px 1px rgba(0,0,0,.075), 0 0 8px rgba(102,175,233,.6);
+    box-shadow: inset 0 1px 1px rgba(0,0,0,.075), 0 0 8px rgba(102,175,233,.6);
+}
+
+.web-tix-form-cont a.email-pref {
+    padding: 0;
+    text-align: right;
+    font-weight: 300;
+    color: rgb(51, 51, 51);
+    text-decoration: underline;
+    line-height: 2.4;
+}
+.web-tix-form-cont .col-xs-3 {
+    width: 23%;
+}
+
+
+.web-tix-form-cont select:not([multiple]) {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-position: right 50%;
+    background-repeat: no-repeat;
+    background-image: url(https://support.activision.com/content/dam/atvi/support/contact-us/icons/down-arrow.png);
+    padding: .5em;
+    padding-right: 1.5em;
+}
+
+
+
+
+.web-tix-form-cont textarea.custom-pad {
+    padding: 10px;
+    height: 192px;
+    resize: none;
+    border-radius: 4px;
+}
+
+.web-tix-form-cont .col-xs-5 {
+    width: 100%;
+}
+.web-tix-form-cont .error {
+    text-align: center;
+}
+
+.web-tix-form-cont .col-xs-5.btn-cont {
+    margin-top: 30px;
+    text-align: center;
+}
+.web-tix-form-cont .col-xs-5 {
+    width: 100%;
+}
+
+@media screen and (min-width: 992px) {
+    .web-tix-form-cont .col-md-flex {
+        width: auto;
+        flex: 1;
+    }
+    .web-tix-form-cont .col-md-auto {
+        width: auto;
+    }
+}
+
+
+.error {
+    color:black;
+}
+
+.modal-alert .next-step,
+.modal-alert .next-step + a,
+.web-tix-form-cont .btn-cont .btn {
+    display: inline-block;
+    margin: 20px 10px 0;
+    border: 1px solid #0E0B07;
+    border-radius: 0;
+    padding: 14px 0;
+    width: 230px;
+    height: auto;
+    font-size: 14px;
+    font-weight: bold;
+    color: #000000;
+    text-transform: uppercase;
+    transition: 144ms all ease-in-out;
+    background: #fff;
+    &:focus{
+        outline: none;
+    }
+}
+
+.modal-alert .next-step:hover:not(:disabled),
+.modal-alert .next-step + a:hover,
+.web-tix-form-cont .btn-cont .btn:hover:not(:disabled) {
+    border-color: #2C2C2C;
+    background: #0E0B07;
+    color: #FFFFFF;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.modal-alert .next-step:disabled,
+.web-tix-form-cont .btn-cont .btn:disabled {
+    opacity: 0.3;
+}
+
+.modal-alert span.note p{
+    font-size: 14px;
+    margin-top: 10px;
+    display: inline-block;
+    margin-bottom: 10px;
+    i{
+        font-style: italic;
+    }
+}
+
+.web-tix-form-cont .btn-cont .btn { margin: 0; }
+/* .btn { */
+/*     display: inline-block; */
+/*     padding: 6px 12px; */
+/*     margin-bottom: 0; */
+/*     font-size: 14px; */
+/*     font-weight: 400; */
+/*     line-height: 1.42857143; */
+/*     text-align: center; */
+/*     white-space: nowrap; */
+/*     vertical-align: middle; */
+/*     -ms-touch-action: manipulation; */
+/*     touch-action: manipulation; */
+/*     cursor: pointer; */
+/*     -webkit-user-select: none; */
+/*     -moz-user-select: none; */
+/*     -ms-user-select: none; */
+/*     user-select: none; */
+/*     background-image: none; */
+/*     border: 1px solid transparent; */
+/*     border-radius: 4px; */
+/* } */
+
+.btn-primary {
+    color: #fff;
+    background-color: #337ab7;
+    border-color: #2e6da4;
+}
+
+.web-tix-success-details span, .web-tix-failure-details {
+    text-align: center;
+    display: block;
+    margin-bottom: 87px;
+    border: 1px solid #aaa8a8;
+    width: 46%;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 35px;
+    font-size: 23px;
+    margin-top: 35px;
+    display:none;
+    position:relative;
+}
+
+.web-tix-success-details span h3, .web-tix-failure-details h3 {
+
+
+    font-size: 32px;
+    text-align: center;
+    margin: 60px 0 20px;
+    font-weight:300;
+    color: #1C1B1A;
+}
+
+.web-tix-failure-details h3 {
+  /*color:red; */
+
+
+}
+
+.web-tix-failure-details p:last-child {
+    margin-bottom: 50px;
+}
+
+
+p.support-ticket {
+    margin-top: 15px;
+}
+
+.web-tix-success-details span p, .web-tix-failure-details p {
+
+    line-height: 1.6;
+    font-weight: 300;
+    margin: 30px 0;
+}
+
+.web-tix-failure-details p.fail-retry a{
+    text-decoration: underline;
+}
+
+.web-tix-success-details .email-message {
+    font-size: 15px;
+    font-weight: 100;
+    max-width: 750px;
+    text-align: center;
+    margin: 0 auto 50px;
+}
+
+
+.web-tix-success-details .case-bigger {
+    font-weight: 600;
+}
+
+.web-tix-success-details.showSuccess {
+
+  display:block;
+
+}
+
+
+.web-tix-failure-details.showFailure {
+      display:block;
+
+}
+
+.web-tix-success-details.hideSuccess {
+
+  display:none;
+
+}
+
+
+.web-tix-failure-details.hideFailure {
+      display:none;
+
+}
+
+#create-ticket.collapse-ticket {
+    display: none;
+}
+
+
+.email-message {
+    font-size: 15px;
+}
+
+
+.thanks-toggle,.failure-toggle {
+ right:-12%;
+ top:0;
+
+}
+.backup-codes-form:hover {
+    text-decoration:none;
+}
+#contact-us-banner-bottom .col-sm-3.col-xs-12.option.chat-window-open.greyed-out.off .contact-opt-block{
+    cursor: default;
+}
+
+@media (max-width: 1100px) {
+
+div.collapsing-form-cont, div.vip-tix-success-details {
+    width: 100%;
+}
+
+div.ticket-form.close-btn,
+div.backup-codes-form.close-btn
+ {
+    right: 20px;
+    top: -30px;
+}
+
+
+}
+
+@media all and (max-width: 1250px) and (min-width: 1200px) {
+    .web-tix-success-details span, .web-tix-failure-details{
+
+          width: 72.5%;
+
+    }
+
+}
+
+
+@media all and (max-width: 1575px) and (min-width: 1250px) {
+    .web-tix-success-details span, .web-tix-failure-details{
+
+          width: 71%;
+
+    }
+
+}
+
+@media all and (max-width: 1890px) and (min-width: 1575px) {
+    .web-tix-success-details span, .web-tix-failure-details{
+
+          width: 53%;
+
+    }
+
+}
+
+
+
+
+@media (max-width: 1200px) {
+
+:scope[lang="fr"] .col-form-label[for="w2clanguage"], :scope[lang="fr-LU"] .col-form-label[for="w2clanguage"], :scope[lang="fr-BE"] .col-form-label[for="w2clanguage"] {
+
+    position: relative;
+    left: 0;
+}
+
+
+
+
+	div.collapsing-form-cont, .web-tix-form-cont form {
+    width: auto;
+}
+
+.web-tix-form-cont {
+    /* max-height: 765px; */
+    padding: 45px 15px 25px;
+}
+
+
+div.ticket-form.close-btn,
+div.backup-codes-form.close-btn
+ {
+    top: -25px;
+}
+
+
+.web-tix-form-cont .col-form-label {
+    text-align: left;
+}
+
+.web-tix-form-cont .btn {
+    width: 100%;
+}
+
+
+.web-tix-form-cont .col-xs-2, .web-tix-form-cont .col-xs-4 {
+    margin-left: 0;
+}
+
+.web-tix-form-cont .col-xs-1, .web-tix-form-cont .col-xs-2, .web-tix-form-cont .col-xs-3, .web-tix-form-cont .col-xs-4, .web-tix-form-cont .col-xs-5 {
+    width: 100%;
+}
+
+   .web-tix-form-cont {
+   margin:0;
+} 
+
+.web-tix-success-details span, .web-tix-failure-details {
+
+      width:79%;
+    }
+
+}
+
+
+@media (max-width: 990px) {
+
+.web-tix-success-details span, .web-tix-failure-details {
+
+      width:80%;
+    }
+
+    .thanks-toggle {
+    right: -7%;
+
+}
+
+}
+
+
+@media (max-width: 750px) {
+
+.web-tix-success-details span, .web-tix-failure-details {
+
+      padding:105px 100px;
+    }
+
+}
+
+
+/* */
+/* ## Submit Ticket Alert */
+/* ** */
+.modal-alert {
+    margin: 0 auto;
+    border: 1px solid #AAA8A8;
+    padding: 6% 10% 5%;
+    max-width: 70%;
+    text-align: center;
+    overflow: hidden;
+}
+
+.contact-form,
+.modal-alert {
+    &.loading {
+        position: relative;
+
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 1;
+            background: rgba(255,255,255,0.9) url(https://support.activision.com/content/dam/atvi/support/my-cases/icons/loading-icon.svg) center no-repeat;
+        }
+    }
+}
+
+.modal-alert table {
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.modal-alert table td {
+    padding: 10px;
+    border-bottom: 1px solid #707070;
+}
+
+.modal-alert table td:first-child {
+    white-space: nowrap;
+    text-align: left;
+}
+
+.modal-alert table td:nth-child(2) {
+    /*width: 100%; */
+    text-align: left;
+}
+
+.modal-alert table td:last-child {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.modal-alert p {
+    font-size: 16px;
+}
+
+.modal-alert .large-text {
+    font-size: 23px;
+}
+
+.modal-alert .button-group {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: center;
+    align-items: center;
+}
+
+/* */
+/* ## Disabled Submit a Ticket Styles */
+/* ** */
+.article-posts-list.disabled {
+    filter: saturate(0);
+    pointer-events: none;
+    transition: 250ms filter ease-in-out;
+}
+
+.article-posts-list .main-ico.disabled {
+    filter: saturate(0);
+    pointer-events: none;
+    transition: 250ms filter ease-in-out;
+}
+
+.article-posts-list h3.disabled {
+    filter: saturate(0);
+    pointer-events: none;
+    transition: 250ms filter ease-in-out;
+}
+
+.contact-us-landing .contact-us-top-modual .modual-txt.first-option:hover .article-posts-list.disabled h3 {
+    text-decoration: none !important;
+}
+
+
+.file-attachment-container label {
+    position: relative;
+    border: 1px solid #777;
+    border-radius: 3px;
+    padding: 15px 15px 15px 52px;
+    width: 100%;
+    font-size: 14px;
+    font-weight: 400;
+    color: #777;
+    cursor: pointer;
+}
+
+.file-attachment-container label::before {
+    content: '';
+    position: absolute;
+    top: 14px;
+    left: 20px;
+    display: block;
+    width: 12px;
+    height: 24px;
+    background-image: url(https://support.activision.com/content/dam/atvi/support/my-cases/icons/paperclip-black.svg);
+    background-size: 12px 24px;
+}
+
+.file-attachment-container input[type="file"] {
+    opacity: 0;
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    background: none;
+    border: none;
+    padding: 0;
+}
+
+.file-attachment-container input[type="file"].invalid + label {
+    border-color: #E24917;
+}
+
+.file-attachment-container .file-attachment-validation {
+    color: #E24917;
+}
+
+.file-attachment-container .file-attachment__list {
+    margin-top: 25px;
+}
+
+.file-attachment-container .file-attachment__list li {
+    position: relative;
+    margin-bottom: 10px;
+}
+
+.file-attachment-container .file-attachment__remove-btn {
+    position: absolute;
+    top: 0;
+    right: 30px;
+    z-index: 1;
+    text-indent: -999em;
+    background-image: url(https://support.activision.com/content/dam/atvi/support/my-cases/icons/x.svg);
+    background-color: transparent;
+    background-size: 10px;
+    border: none;
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    cursor: pointer;
+}
+
+.file-attachment-container .file-attachment__list .media__image {
+    margin-right: 5px;
+}
+
+.file-attachment-container .file-attachment__list .media__content {
+    position: relative;
+}
+
+.file-attachment-container .file-attachment__list .media__content p {
+    font-size: 14px;
+    color: #777;
+    margin: -5px 0 5px;
+}
+
+.my-case__attachment {
+    display: inline-block;
+    width: 8px;
+    height: 16px;
+    background-image: url(https://support.activision.com/content/dam/atvi/support/my-cases/icons/paperclip-black.svg);
+    margin-right: 4px;
+    text-indent: -999px;
+}
+
+/* Media Object */
+.media {
+    display: flex;
+    flex-direction: column;
+}
+.media__image { margin-bottom: 8px; }
+.media__content { flex: 1; }
+
+.media__image img { border-radius: 100%; }
+
+@media (min-width: 992px) {
+    .media { flex-direction: row; }
+    .media__image { margin: 0 16px 0 0; }
+}
+
+
+@media screen and (max-width: 750px) {
+    div.ticket-form.close-btn,
+    div.backup-codes-form.close-btn
+     {
+        top: -45px;
+    }
+
+    .modal-alert {
+        padding: 30px 20px;
+        max-width: 90%;
+    }
+
+    .modal-alert table {
+      display: block;
+    }
+
+    .modal-alert tr {
+        display: block;
+        width: 100%;
+    }
+
+    .modal-alert tr:nth-child(even) {
+        background: none;
+    }
+
+    .modal-alert td {
+        display: block;
+        border: none;
+        text-align:right;
+        overflow: auto;
+        padding-top: 0;
+    }
+
+    .modal-alert table td:nth-child(2) {
+        padding: 0 10px;
+    }
+
+    .modal-alert table td:last-child {
+        text-align: left;
+    }
+
+    .modal-alert table td:not(:last-child) {
+        border: none;
+    }
+}
+
+.web-tix-success-details {
+    .success-content {
+        display: none;
+        padding: 0 100px;
+
+        &.display {
+            display: flex; 
+            flex-direction: column;
+        }
+    }
+}
+
+.det-lang-error {
+    display: none;
+    color: #FF4F15;
+    margin-bottom: 1rem;
+
+    &.display {
+        display: block;
+    }
+}
+
+.g-recaptcha {
+    margin: 36px 0;
+}
+
+.recaptcha-container {
+    width: 264px;
+}
+
+.recaptcha-container.error {
+    border: 1px solid #E24917;
+    width: 304px;
+}
+
+.error-message {
+    display: none;
+    color: #E24917;
+    margin-top: 6px;
+}
+
+div.backup-codes-container {
+    .web-tix-form-cont {
+        padding-bottom: 36px;
+    }
+
+    .backup-code-section {
+        display: block;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        color: #545352;
+        font: normal normal normal 16px/30px DIN Next LT Pro;
+        margin: 0 auto;
+
+        .subhead {
+            line-height: 30px;
+        }
+
+        h3 {
+            font-size: 40px;
+            line-height: 56px;
+            letter-spacing: 0px;
+            color: #545352;
+            margin-bottom: 16px;
+        }
+
+        @media (min-width: 768px) {
+            width: 70%;
+        }
+    }
+
+    .send-backup-codes button.btn-primary {
+        text-transform: uppercase;
+        color: #fff;
+        background-color: #A6D5F8;
+        border: none;
+        width: 240px;
+        height: 53px;
+        font-size: 16px;
+        font-weight: normal;
+        padding: 15px 0;
+
+        &:hover:not(:disabled) {
+            background-color: #5EB7FB;
+            border-color: #5EB7FB;
+        }
+    }
+
+    .backup-codes-success {
+        .icon {
+            background-image: url(https://support.activision.com/content/dam/atvi/support/contact-us/icons/check.png);
+            display: inline-block;
+            width: 60px;
+            height: 60px;
+            margin-bottom: 28px;
+            background-repeat: no-repeat;
+            background-size: 100%;
+        }
+
+        .steps {
+            text-align: center;
+            margin: 35px 0 30px;
+
+            &>strong {
+                margin-bottom: 24px;
+                display: inline-block;
+                font-size: 18px;
+                line-height: 30px;
+            }
+        }
+
+        ol {
+            text-align: left;
+            list-style: auto;
+            margin-bottom: 0;
+            padding: 0 20px;
+
+            li {
+                line-height: 30px;
+            }
+        }
+
+        hr {
+            border-top: 1px solid #000000;
+            width: 100%;
+            margin: 0;
+        }
+    } 
+
+    .backup-codes-already-sent {
+        .icon {
+            background-image: url(https://support.activision.com/content/dam/atvi/support/contact-us/icons/alert.png);
+            display: inline-block;
+            width: 60px;
+            height: 60px;
+            margin-bottom: 28px;
+            background-repeat: no-repeat;
+            background-size: 100%;
+        }
+
+        .steps {
+            text-align: center;
+            margin: 35px 0 30px;
+
+            &>strong {
+                margin-bottom: 24px;
+                display: inline-block;
+                font-size: 18px;
+                line-height: 30px;
+            }
+        }
+
+        ol {
+            text-align: left;
+            list-style: auto;
+            margin-bottom: 0;
+            padding: 0 20px;
+
+            li {
+                line-height: 30px;
+            }
+        }
+
+        hr {
+            border-top: 1px solid #000000;
+            width: 100%;
+            margin: 0;
+        }
+    }  
+}
+
+div#contact-us-banner-bottom:not(:has(.option)) {
+    display: none !important;
+}
+
+.textarea-counter {
+    display: inline-flex;
+    width: 100%;
+    justify-content: flex-end;
+    margin-top: 1rem;
+    gap: 4px;
+
+    &.err {
+        color: #FF4F15;
+    }
+}
+
+#textAreaIssue.err {
+    border-color: #FF4F15;
+}
+}

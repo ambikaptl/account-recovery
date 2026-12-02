@@ -1,0 +1,399 @@
+body {
+  font-family: 'DIN Next LT Pro', Arial, sans-serif;
+  font-weight: normal;
+  background-color: #1d1d1c;
+  min-width: 320px;
+}
+a:active,
+a:visited,
+a:focus {
+  text-decoration: none;
+}
+a.skip-main {
+  left: -999px;
+  position: absolute;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  z-index: -999;
+}
+a.skip-main:focus,
+a.skip-main:active {
+  color: #fff;
+  background-color: #000;
+  left: auto;
+  top: auto;
+  width: 30%;
+  height: auto;
+  overflow: auto;
+  margin: 10px 35%;
+  padding: 5px;
+  border: 4px solid;
+  text-align: center;
+  font-size: 1.2em;
+  z-index: 999;
+}
+.navbar-inverse .navbar-collapse,
+.navbar-inverse .navbar-form {
+  background-color: #000;
+  border: medium none;
+}
+.navbar-collapse {
+  border: medium none;
+}
+.nav > li {
+  background-color: #000;
+  font-weight: normal;
+}
+.navbar {
+  border-radius: 0;
+  margin-top: 0px;
+}
+.navbar-form,
+.navbar-collapse {
+  padding-right: 0;
+}
+.navbar-collapse .navbar-form.navbar-right .glyphicon.glyphicon-search {
+  right: 0px;
+  top: 3px;
+}
+.navbar-brand {
+  padding: 0;
+}
+.navbar {
+  margin-bottom: 0;
+}
+.navbar-inverse {
+  background-color: #000;
+  min-height: 100px;
+  padding: 0;
+  z-index: 3;
+}
+.navbar-inverse img {
+  margin-right: 0;
+  width: 175px;
+}
+.new-sso-nav {
+  padding: 5px 0;
+}
+.new-sso-signUp,
+.new-sso-login,
+.new-sso-region {
+  float: right;
+  font-size: 12px;
+  margin-left: 10px;
+  text-transform: uppercase;
+  line-height: 2;
+}
+.new-sso-signUp,
+.new-sso-login {
+  display: none;
+}
+.new-sso-signUp {
+  color: #b3b6b7;
+  margin-left: 5px;
+  line-height: 2.4;
+}
+.new-sso-signUp a:hover {
+  color: #fff;
+  text-decoration: none;
+}
+.new-sso-signUp a {
+  color: #b3b6b7;
+}
+.new-sso-login {
+  color: #b3b6b7;
+}
+.new-sso-login a {
+  color: #1D9BF0 !important;
+  text-decoration: none;
+  padding-top: 2px;
+}
+.new-sso-login a:hover {
+  color: #fff;
+  text-decoration: none;
+}
+.new-sso-login a:visited {
+  text-decoration: none;
+}
+.atvi-locale-selector .flag {
+  background-image: url("https://support.activision.com/content/dam/atvi/support/common/header/flags-sprite-small.png");
+  background-repeat: no-repeat;
+  background-color: transparent;
+  width: 18px;
+}
+.atvi-locale-selector .CN .flag,
+.atvi-locale-selector .TW .flag {
+  background-position: -396px 0px;
+}
+.atvi-locale-selector .current .main-flag {
+  margin-top: 7px;
+  margin-right: 0;
+}
+.flag {
+  display: block;
+  float: left;
+  height: 24px;
+  margin: 0 10px 0 0;
+  overflow: hidden;
+  text-indent: -9000px;
+  width: 24px;
+}
+.region-selector-container {
+  background-color: #333;
+}
+.region-selector-nav li {
+  display: inline-block;
+  list-style-image: none;
+  list-style-type: none;
+  margin: 15px;
+}
+.region-selector-nav img {
+  margin-right: 12px;
+  margin-top: -2px;
+}
+.region-selector-nav a:link {
+  color: #999;
+  font-weight: lighter;
+}
+.region-selector-nav a:hover {
+  color: #999;
+}
+.region-selector-nav a:visited {
+  color: #999;
+}
+.navbar-inverse .navbar-collapse,
+.navbar-inverse .navbar-form {
+  border-color: none;
+}
+.navbar-form {
+  box-shadow: 0 0px 0 rgba(255, 255, 255, 0.1) inset, 0 0px 0 rgba(255, 255, 255, 0.1);
+}
+.input-group-addon,
+.input-group-btn {
+  width: auto;
+}
+.form-control {
+  border-radius: 0;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.075) inset;
+  display: block;
+  font-size: 14px;
+  height: 34px;
+  line-height: 1.42857;
+  padding: 5px 12px;
+  transition: border-color 0.15s ease-in-out 0s, box-shadow 0.15s ease-in-out 0s;
+  width: 100%;
+  color: #ffffff;
+  margin-right: -3px;
+  background-color: #2b2525;
+  border: 0;
+}
+.container > .navbar-header,
+.container-fluid > .navbar-header,
+.container > .navbar-collapse,
+.container-fluid > .navbar-collapse {
+  margin-left: 0 ;
+  margin-right: 0 ;
+}
+.navbar-form.navbar-right:last-child {
+  margin-right: 1px;
+}
+.region-selector-container > div {
+  padding-left: 0;
+  padding-right: 0;
+}
+.navbar-form.navbar-right .btn {
+  padding: 5px 10px;
+}
+.log-out-link,
+.my-acc {
+  display: none;
+}
+.new-sso-signUp .sign-up-link,
+.new-sso-login .log-in-link {
+  display: block;
+}
+.sso-logged-in .sign-up-link,
+.sso-logged-in .log-in-link {
+  display: none;
+}
+.sso-logged-in .log-out-link,
+.sso-logged-in .my-acc {
+  display: block;
+}
+.SSO-BAR.cf,
+.sso-bar-spacer {
+  display: none !important;
+}
+.navbar-left {
+  margin-left: 15px;
+}
+.cq-Editable-dom--container,
+.aem-GridColumn.cq-Editable-dom--container {
+  padding: 0;
+}
+.atvi-locale-selector .locale-menu {
+  position: absolute;
+  top: 20px;
+  z-index: 1000;
+  right: 15px;
+  transform: none;
+}
+.atvi-locale-selector a.close-button {
+  display: none;
+}
+.atvi-locale-selector .locale-list {
+  background: #2c2c2c;
+  width: 280px;
+  padding: 10px 15px;
+}
+.atvi-locale-selector .locale-link,
+.atvi-locale-selector a {
+  color: #C2C2C2;
+}
+.atvi-locale-selector .locale-entry {
+  border-bottom: none;
+  width: 49%;
+}
+.atvi-locale-selector a:hover {
+  color: #e7e7e7;
+}
+.atvi-locale-selector .selected .region:after {
+  display: none;
+}
+.new-sso-login a:visited:hover {
+  color: #ffffff;
+}
+.atvi-locale-selector .UK .flag {
+  background-position: -18px 0px;
+}
+.atvi-locale-selector .AU .flag {
+  background-position: -90px 0px;
+}
+.atvi-locale-selector .NO .flag {
+  background-position: -108px 0px;
+}
+.atvi-locale-selector .IT .flag {
+  background-position: -180px 0px;
+}
+.atvi-locale-selector .DE .flag {
+  background-position: -198px 0px;
+}
+.atvi-locale-selector .FR .flag {
+  background-position: -216px 0px;
+}
+.atvi-locale-selector .FI .flag {
+  background-position: -234px 0px;
+}
+.atvi-locale-selector .ES .flag {
+  background-position: -252px 0px;
+}
+.atvi-locale-selector .BR .flag {
+  background-position: -306px 0px;
+}
+.atvi-locale-selector .BE .flag {
+  background-position: -414px 0px;
+}
+.atvi-locale-selector .KO .flag {
+  background-position: -432px 0px;
+}
+.atvi-locale-selector .LU .flag {
+  background-position: -468px 0px;
+}
+.atvi-locale-selector .JA .flag {
+  background-position: -162px 0px;
+}
+@media (max-width: 991px) {
+  .navbar-right {
+    float: none;
+    margin-left: 0;
+    padding-left: 0;
+  }
+  .help-links p {
+    padding-top: 5%;
+  }
+  .navbar-form .form-control {
+    display: inline-block;
+    vertical-align: middle;
+  }
+  .navbar-header {
+    float: none;
+  }
+  .navbar-toggle {
+    display: block;
+    margin-right: 0;
+    background: none;
+  }
+  .navbar-collapse {
+    border-top: 1px solid transparent;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.1) inset;
+    margin-top: 10px;
+  }
+  .navbar-nav {
+    float: none;
+    margin: 7.5px -15px;
+  }
+  .navbar-nav > li {
+    float: none;
+  }
+  .navbar-nav > li > a {
+    padding-bottom: 10px;
+    padding-top: 10px;
+  }
+  .navbar-text {
+    float: none;
+    margin: 15px 0;
+  }
+  .navbar-collapse.collapse {
+    display: none!important;
+  }
+  .navbar-collapse.collapse.in {
+    display: block!important;
+  }
+}
+@media (max-width: 768px) {
+  .new-sso-nav {
+    padding: 5px 15px;
+  }
+  .nav > li {
+    padding: 0px;
+    border-radius: 0px;
+    font-weight: bold;
+  }
+  .navbar-collapse {
+    padding-left: 0;
+  }
+  .pull-right {
+    padding: 0;
+  }
+}
+@media (max-width: 680px) {
+  .atvi-locale-selector .locale-menu {
+    transform: none;
+    right: 0;
+  }
+  .atvi-locale-selector .locale-list {
+    width: 320px;
+  }
+  .atvi-locale-selector .region {
+    line-height: 1;
+  }
+  .atvi-locale-selector .flag {
+    height: 13px;
+  }
+}
+@media (max-width: 450px) {
+  ul.region-selector-nav {
+    padding-left: 0;
+  }
+  ul.region-selector-nav li {
+    width: 49%;
+    margin: 15px 0;
+  }
+}
+@media (forced-colors: active) and (prefers-color-scheme: light) {
+  .desert-high-contrast-img {
+    filter: invert(100%);
+  }
+}

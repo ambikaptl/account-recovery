@@ -1,0 +1,83 @@
+@scope (html:has(.featured-cta)) {
+.product-2k16 .art-mod .art-container .article {
+  background: #111;
+  height: 360px;
+}
+.product-2k16 .art-mod .art-container .article .article-bg img {
+  height: 100%;
+  position: absolute;
+  top: 0;
+  right: 20%;
+  transform: translateX(50%);
+}
+.product-2k16 .k-center .kc-container .article .cont {
+  position: absolute;
+  left: 57%;
+  text-align: left;
+  color: #FFF;
+  padding: 57px 0;
+}
+.product-2k16 .art-mod .art-container .article .cont {
+  position: absolute;
+  left: 0;
+  z-index: 10;
+  color: #FFF;
+  padding-left: 19%;
+  padding-top: 55px;
+}
+.product-2k16 .art-mod .art-container .article h3,
+.product-2k16 .k-center .kc-container .article h3 {
+  margin-top: 0;
+}
+.product-2k16 .art-mod .art-container .article h3 {
+  width: 370px;
+}
+.product-2k16 .art-mod .art-container .article p,
+.product-2k16 .k-center .kc-container .article p {
+  font-weight: 300;
+  margin: 25px 0 40px;
+}
+.product-2k16 .art-mod .art-container .article p {
+  width: 410px;
+}
+.product-2k16 .art-mod .art-container .article .cont a,
+.product-2k16 .k-center .kc-container .article .cont a {
+  text-transform: uppercase;
+  color: #FFF;
+  font-size: 14px;
+  border: 1px solid #6d6d6d;
+  padding: 5px 70px;
+  font-weight: 600;
+  border-radius: 4px;
+}
+.product-2k16 .art-mod .art-container .article .cont a:hover,
+.product-2k16 .k-center .kc-container .article .cont a:hover {
+  text-decoration: none;
+}
+.product-2k16 .featured-article-cont {
+  background-color: #262626;
+  color: #FFF;
+  padding: 65px 0 0;
+}
+
+@media (max-width: 991px) {
+  .product-2k16 .art-mod .art-container .article .cont {
+    padding: 50px 5%;
+  }
+  .product-2k16 .art-mod .art-container .article .article-bg {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  .product-2k16 .art-mod .art-container .article .cont {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+}
+@media (max-width: 500px) {
+  .product-2k16 .art-mod .art-container .article h3,
+  .product-2k16 .art-mod .art-container .article p {
+    width: 100%;
+  }
+}
+}
