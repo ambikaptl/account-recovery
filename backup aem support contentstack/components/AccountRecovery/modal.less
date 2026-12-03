@@ -1,4 +1,8 @@
 .account-recovery .self-service-paths {
+ position: fixed;
+ inset: 50% auto auto 50%;
+ transform: translate(-50%, -50%);
+ box-sizing: border-box;
  padding: 36px 62px;
  text-align: center;
  background: #FFFFFF 0% 0% no-repeat padding-box;
@@ -9,6 +13,9 @@
  width: 720px;
  font: normal normal normal 16px/20px DIN Next LT Pro;
  outline: none;
+ max-width: calc(100vw - 32px);
+ max-height: calc(100vh - 32px);
+ overflow: auto;
 
  main {
  display: flex;

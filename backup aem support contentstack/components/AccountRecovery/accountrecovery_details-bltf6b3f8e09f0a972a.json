@@ -1,7 +1,8 @@
+
 {
   "title": "ACCOUNT RECOVERY DETAILS",
   "general": {
-    "banner_text": "ACCOUNT RECOVERY",
+    "banner_text": "HACKED ACCOUNT RECOVERY",
     "banner_bg_image": {
       "uid": "bltfef15963207a229f",
       "created_at": "2026-11-18T10:51:38.685Z",
@@ -48,10 +49,8 @@
     "nintendo_login_button_text": "LOG IN WITH NINTENDO"
   },
   "step3_account_confirmed": {
-    "step_3_account_confirmed_content": "<p>It is very important to us that all players safeguard their Activision accounts. If your Activision account was hacked and you need help recovering it, please use the questions and steps to provide your account details and submit an account recovery request. If your request is valid, we will work to get you back to playing with your original progress, stats, and content as quickly as possible.</p><p>&nbsp;Requests can take up to 24 hours to process. You’ll be notified via email when your request is complete.</p>",
-    "warning_content": "ATTENTION: This form is for recovering hacked Activision accounts only. If you're having account linking or unlinking issues, please go to Managing Your Activision Account. For issues that aren't related to account recovery, please visit Support Options.",
-    "confirm_account_button_yes": "YES",
-    "confirm_account_button_no": "NO"
+    "step_3_account_confirmed_content": "<p>To get help recovering a hacked Activision account, please use the steps and questions to provide your account details and request an account recovery.</p><p>If we determine that your account was hacked, we will work to get you back to playing with your original progress, stats, and content as quickly as possible.</p><p><u>If your account was not hacked, your request will be closed</u>. Please refer to the following resources to get help with other account-related issues:</p><ul><li><strong>Account linking or unlinking:</strong> please go to <a href=\"https://test.support.activision.com/articles/managing-your-activision-profile\">Managing Your Activision Account</a>.</li><li><strong>Bans and enforcement:</strong> please submit a request to <a href=\"https://test.support.activision.com/ban-appeal\">Appeal a Ban</a>.</li><li><strong>Two-factor authentication (2FA):</strong> please review our <a href=\"https://test.support.activision.com/articles/using-two-factor-authentication-with-an-activision-account\">2FA FAQ</a>.</li><li><strong>Issues not related to hacked accounts:</strong> please visit <a href=\"https://test.support.activision.com/options\">Support Options</a>.</li></ul><p>Be sure to review our <a href=\"https://test.support.activision.com/articles/keeping-your-activision-account-secure\">tips for safeguarding your Activision accounts</a>.</p>",
+    "warning_content": "Requests can take up to 2 days to process. You’ll be notified via email when your request is complete."
   },
   "step4_logged_in": {
     "step_4_logged_in_title": "You're currently logged in to the following account.",
@@ -166,8 +165,8 @@
   "created_by": "csf2680ef3dc02682b",
   "updated_by": "csf2680ef3dc02682b",
   "created_at": "2026-11-18T10:47:58.698Z",
-  "updated_at": "2026-11-30T02:36:57.299Z",
-  "_version": 63,
+  "updated_at": "2026-11-30T15:17:37.151Z",
+  "_version": 67,
   "_in_progress": false,
   "assets": {
     "shield_icon": {

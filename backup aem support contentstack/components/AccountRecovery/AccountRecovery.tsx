@@ -10,7 +10,6 @@ import "./account-recovery.less";
 type Entry = Record<string, unknown>;
 type Step =
   | "unauth"
-  | "account-confirm"
   | "first-party"
   | "logged-in"
   | "unauth-temp"
@@ -149,13 +148,6 @@ export default function AccountRecovery({
       noLinkedAccounts: text(firstParty, "no_linked_accounts_button_text"),
       confirmedContent: text(confirmed, "step_3_account_confirmed_content"),
       confirmedWarning: text(confirmed, "warning_content"),
-      accountQuestion: text(
-        confirmed,
-        "step_3_logged_in_message",
-        "Is this the Activision account you need help recovering?",
-      ),
-      confirmYes: text(confirmed, "confirm_account_button_yes", "YES"),
-      confirmNo: text(confirmed, "confirm_account_button_no", "NO"),
       loggedInTitle: text(loggedIn, "step_4_logged_in_title"),
       loggedInWarning: text(loggedIn, "step_4_attention_box_content"),
       accordionTitle: text(loggedIn, "accordion_dropdown_text"),
@@ -258,7 +250,6 @@ export default function AccountRecovery({
         setStep(previousStep);
         const progressByStep: Record<Step, number> = {
           unauth: 15,
-          "account-confirm": 15,
           "first-party": 30,
           "logged-in": 60,
           "unauth-temp": 45,
@@ -480,7 +471,7 @@ export default function AccountRecovery({
                     disabled={selectedReasons.length === 0}
                     onClick={() => {
                       setDialogOpen(false);
-                      setStep("account-confirm");
+                      goTo("first-party", 30);
                     }}
                   >
                     {content.selfServiceContinue}
@@ -724,53 +715,6 @@ export default function AccountRecovery({
         </section>
 
         <section
-          className={`step account-confirm ${step === "account-confirm" ? "display" : ""}`}
-          data-step-percent="15"
-        >
-          <div className="initial-warning">
-            <div
-              className="pre-line"
-              dangerouslySetInnerHTML={sanitizedHtml(content.confirmedContent)}
-            />
-            <div className="box warning error">
-              <span className="attention-icon" aria-hidden="true">
-                {alertIcon ? <img src={alertIcon} alt="" /> : "!"}
-              </span>
-              <div>{content.confirmedWarning}</div>
-            </div>
-          </div>
-          <div className="box">
-            <div className="content">
-              {content.accountQuestion}
-            </div>
-            <div className="button-group row">
-              <button
-                type="button"
-                className="car-button btn btn-dark col"
-                data-next-step="first-party"
-                onClick={() => {
-                  setCompromiseStep("Partial Compromise - Step 1");
-                  goTo("first-party", 15);
-                }}
-              >
-                {content.confirmNo}
-              </button>
-              <button
-                type="button"
-                className="car-button btn btn-dark col"
-                data-next-step="form"
-                onClick={() => {
-                  setCompromiseStep("Full Compromise");
-                  goTo("form", 90);
-                }}
-              >
-                {content.confirmYes}
-              </button>
-            </div>
-          </div>
-        </section>
-
-        <section
           className={`step first-party ${step === "first-party" ? "display" : ""}`}
           data-step-percent="30"
         >
@@ -779,7 +723,7 @@ export default function AccountRecovery({
               className="pre-line"
               dangerouslySetInnerHTML={sanitizedHtml(content.confirmedContent)}
             />
-            <div className="box warning error">
+            <div className="box warning">
               <span className="attention-icon" aria-hidden="true">
                 {alertIcon ? <img src={alertIcon} alt="" /> : "!"}
               </span>
