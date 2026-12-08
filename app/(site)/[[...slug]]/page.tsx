@@ -4,9 +4,13 @@ import type { ComponentType } from "react";
 import { PageShell } from "@/components/layout/PageShell";
 import { ArticleLayout } from "@/components/blocks/ArticleLayout/ArticleLayout";
 import { Blocks } from "@/components/blocks/Blocks";
+import AccountRecovery from "@/components/blocks/AccountRecovery/AccountRecovery";
+import accountRecoveryFallback from "@/components/blocks/AccountRecovery/accountrecovery_details.json";
+import { getAccountRecoveryDetails } from "@/lib/contentstack";
+import { getSiteContext } from "@/lib/locale";
 import { findPage, pageMetadata, type PageType } from "@/lib/page";
 import type { RequestContext, SearchParams } from "@/lib/request";
-import type { ArticlePage, Page } from "@/lib/types";
+import type { AccountRecoveryDetails, ArticlePage, Page } from "@/lib/types";
 
 type TemplateProps = { ctx: RequestContext; page: Page & ArticlePage };
 
@@ -24,17 +28,28 @@ type Props = { params: Promise<{ slug?: string[] }>; searchParams: SearchParams 
 async function load({ params, searchParams }: Props) {
   const { slug = [] } = await params;
   const url = `/${slug.map(decodeURIComponent).join("/")}`;
-  return { url, ...(await findPage(url, searchParams)) };
+  if (url === "/accountrecovery") {
+    const ctx = await getSiteContext(url, searchParams);
+    const accountRecovery =
+      (await getAccountRecoveryDetails(ctx.stack, ctx.query, url)) ??
+      (accountRecoveryFallback as AccountRecoveryDetails);
+    return { url, ctx, type: undefined, page: undefined, accountRecovery };
+  }
+  return { url, ...(await findPage(url, searchParams)), accountRecovery: undefined };
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
-  const { page } = await load(props);
+  const { page, accountRecovery } = await load(props);
+  if (accountRecovery) {
+    return { title: { absolute: accountRecovery.title ?? "Account Recovery" } };
+  }
   return pageMetadata(page, "Activision Support");
 }
 
 export default async function SitePage(props: Props) {
-  const { url, ctx, type, page } = await load(props);
+  const { url, ctx, type, page, accountRecovery } = await load(props);
 
+  if (accountRecovery) return <AccountRecovery data={accountRecovery} />;
   if (!type || !page) notFound();
   const { Template, body } = TEMPLATES[type];
   return (

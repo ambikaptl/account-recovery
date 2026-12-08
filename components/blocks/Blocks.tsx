@@ -22,19 +22,23 @@ import { PrivacyHome } from "./PrivacyHome/PrivacyHome";
 import { PrivacyRequest } from "./PrivacyRequest/PrivacyRequest";
 import { SingleArticleList } from "./SingleArticleList/SingleArticleList";
 import { WebSurvey } from "./WebSurvey/WebSurvey";
+import AccountRecovery from "./AccountRecovery/AccountRecovery";
 
 function Component({
   ctx,
   page,
   block,
   dropdown,
+ 
 }: {
   ctx: RequestContext;
   page: Page;
   block: Block;
   dropdown?: ViewDropdownBlock;
+ 
 }) {
   if ("alert_bar" in block) return <AlertBar ctx={ctx} block={block.alert_bar} />;
+  if ("accountrecovery_details" in block) return <AccountRecovery data={block.accountrecovery_details} />;
   if ("cf_carousel" in block) return <CfCarousel ctx={ctx} block={block.cf_carousel} />;
   if ("cf_six_modules" in block) return <CfSixModules ctx={ctx} block={block.cf_six_modules} />;
   if ("maintenance_alert" in block) return <MaintenanceAlert ctx={ctx} block={block.maintenance_alert} />;
@@ -64,7 +68,7 @@ function Component({
   return null;
 }
 
-export function Blocks({ ctx, page }: { ctx: RequestContext; page: Page }) {
+export async function Blocks({ ctx, page }: { ctx: RequestContext; page: Page }) {
   const blocks = page.responsivegrid ?? [];
   const dropdown = blocks.find((b): b is { view_dropdown: ViewDropdownBlock } => "view_dropdown" in b)?.view_dropdown;
   return blocks.map((block, i) => (

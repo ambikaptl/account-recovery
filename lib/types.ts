@@ -171,6 +171,178 @@ export interface HeroBlock {
   i18n?: { $?: any; cs_online_services?: string };
 }
 
+export interface AccountRecoveryAsset {
+  uid?: string;
+  url?: string;
+  filename?: string;
+  title?: string;
+  content_type?: string;
+  file_size?: string;
+  created_at?: string;
+  updated_at?: string;
+  created_by?: string;
+  updated_by?: string;
+  tags?: string[];
+  ACL?: unknown[];
+  is_dir?: boolean;
+  parent_uid?: string | null;
+  _version?: number;
+  description?: string;
+}
+
+export interface AccountRecoveryGameTitle {
+  game_title_name?: string;
+  game_title_value?: string;
+  show_game_title?: boolean;
+  _metadata?: { uid?: string };
+}
+
+export interface AccountRecoverySystemLabel {
+  system_label?: string;
+  system_value?: string;
+  _metadata?: { uid?: string };
+}
+
+export interface AccountRecoveryAccordionItem {
+  accordion_items?: {
+    accordion_heading?: string;
+    accordion_content?: string;
+    _metadata?: { uid?: string };
+  };
+}
+
+export interface AccountRecoveryDetails {
+  title?: string;
+  url?: string;
+  uid?: string;
+  locale?: string;
+  tags?: string[];
+  created_by?: string;
+  updated_by?: string;
+  created_at?: string;
+  updated_at?: string;
+  _version?: number;
+  _in_progress?: boolean;
+  general?: {
+    banner_text?: string;
+    banner_bg_image?: AccountRecoveryAsset | null;
+    progress_header_title?: string;
+    progress_header_back_button?: string;
+    progress_header_start_text?: string;
+    progress_header_end_text?: string;
+    is_ubisoft_enable?: boolean;
+  };
+  before_you_proceed_model?: {
+    modal_header?: string;
+    modal_content?: string;
+    close_button_text?: string;
+    logout_button_text?: string;
+    create_temp_account_modal_content?: string;
+  };
+  step1_unauth?: {
+    step_1_content?: string;
+    can_t_login_button_text?: string;
+    login_button_text?: string;
+  };
+  step2_fp_accounts?: {
+    step_2_first_party_content?: string;
+    psn_login_button_text?: string;
+    xbox_login_button_text?: string;
+    steam_login_button_text?: string;
+    battle_net_login_button_text?: string;
+    no_linked_accounts_button_text?: string;
+    ubisoft_login_button_text?: string;
+    nintendo_login_button_text?: string;
+  };
+  step3_account_confirmed?: {
+    step_3_account_confirmed_content?: string;
+    warning_content?: string;
+  };
+  step4_logged_in?: {
+    step_4_logged_in_title?: string;
+    step_4_attention_box_content?: string;
+    accordion_dropdown_text?: string;
+    step_4_accordion_content?: string;
+    link_different_account_button_text?: string;
+    continue_to_form_button_text?: string;
+  };
+  step5_create_temp_account?: {
+    step_5_title_content?: string;
+    step_5_small_warning_box_content?: string;
+    step_5_attentnion_box_content?: string;
+    box_list_content?: string;
+    create_a_temp_account_button_text?: string;
+    verify_to_continue_button_text?: string;
+    account_creation_limit?: number;
+    warning_box_title_text?: string;
+  };
+  step_6_link_accounts?: {
+    step_6_warning_box_content?: string;
+    attention_box_title?: string;
+    step_6_first_attention_box_content?: string;
+    step_6_second_attention_box_content?: string;
+    link_account_button_text?: string;
+    verify_to_continue_button_text?: string;
+  };
+  step_final_form?: {
+    account_details_header?: string;
+    account_details_sub_text?: string;
+    account_details_note_text?: string;
+    required_text?: string;
+    required_error_text?: string;
+    email_main_label?: string;
+    email_sub_label?: string;
+    email_error_text?: string;
+    date_main_label?: string;
+    date_sub_label?: string;
+    date_error_text?: string;
+    affected_games_label?: string;
+    game_title?: AccountRecoveryGameTitle[];
+    affected_game_titles_error_text?: string;
+    additional_details_label?: string;
+    additional_details_sub_label?: string;
+    additional_detail_error_text?: string;
+    submit_button_text?: string;
+    submit_error_text?: string;
+  };
+  success_step?: {
+    success_content?: string;
+    case_already_exists_content?: string;
+    error_content?: string;
+    success_header?: string;
+    case_already_exists_header?: string;
+    error_header?: string;
+  };
+  account_box?: {
+    atvi_account_title?: string;
+    linked_account_title?: string;
+    system_labels?: AccountRecoverySystemLabel[];
+  };
+  assets?: Record<string, AccountRecoveryAsset | undefined>;
+  self_service_paths?: {
+    account_compromised_action?: { title?: string; href?: string };
+    different_account_action?: { title?: string; href?: string };
+    info?: string;
+    title?: string;
+    warning_icon?: AccountRecoveryAsset | null;
+  };
+  account_compromised_view?: {
+    reason_options?: string[];
+    acct_compromised_link?: { title?: string; href?: string };
+    continue_request?: { title?: string; href?: string };
+    sub_title?: string;
+    title?: string;
+  };
+  different_account_view?: {
+    "different_account_-issue"?: {
+      section_title?: string;
+      intro_description?: string;
+      _metadata?: { uid?: string };
+      accordion_items?: AccountRecoveryAccordionItem[];
+    };
+  }[];
+}
+
 export interface SingleArticleListBlock {
   $?: any;
   heading?: string;
@@ -249,6 +421,7 @@ export interface AtviHtmlBlock {
 
 export type Block =
   | { alert_bar: AlertBarBlock }
+  | { accountrecovery_details: AccountRecoveryDetails }
   | { cf_carousel: CfCarouselBlock }
   | { cf_six_modules: CfSixModulesBlock }
   | { web_survey: WebSurveyBlock }

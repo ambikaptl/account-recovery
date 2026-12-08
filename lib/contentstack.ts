@@ -1,7 +1,7 @@
 import contentstack from "@contentstack/delivery-sdk";
 import ContentstackLivePreview, { IStackSdk } from "@contentstack/live-preview-utils";
 import { getContentstackEndpoint, type ContentstackEndpoints } from "@contentstack/utils";
-import type { AemBlock, ArticlePage, Page } from "./types";
+import type { AccountRecoveryDetails, AemBlock, ArticlePage, Page } from "./types";
 
 export interface Locale {
   uid: string;
@@ -136,6 +136,36 @@ export async function getGame(stack: Stack, game: string, options: QueryOptions 
       if (entry) return tag(entry, "aem_game_data", options.locale);
     }
     return undefined;
+  });
+}
+
+export async function getAccountRecoveryDetails(stack: Stack, options: QueryOptions = {}, url?: string) {
+  return optional("account recovery details", undefined as AccountRecoveryDetails | undefined, async () => {
+    const query = entries(stack, "accountrecovery_details", options)
+      .includeReference([
+        "general.banner_bg_image",
+        "assets.shield_icon",
+        "assets.feather_alert_circle_icon",
+        "assets.arrow_right",
+        "assets.atvibiglogo",
+        "assets.atvilogo",
+        "assets.battlelogo",
+        "assets.psn",
+        "assets.steam",
+        "assets.switchlogo",
+        "assets.ubisoft",
+        "assets.xbox",
+      ])
+      .query();
+    if (url) query.equalTo("url", url);
+    const result = await query
+      .limit(url ? 1 : 100)
+      .find<AccountRecoveryDetails>();
+    const entry = url
+      ? result.entries?.[0]
+      : result.entries?.find((candidate) => candidate.uid === "bltf6b3f8e09f0a972a") ??
+        result.entries?.[0];
+    return tag(entry, "accountrecovery_details", options.locale);
   });
 }
 
