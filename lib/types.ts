@@ -383,7 +383,71 @@ export interface ExperienceFragment {
 
 export interface BasicArticleTextimageEntryBlock {
   $?: any;
-  items?: { $?: any; layout?: string; image?: File | null; alt?: string; entry_text3?: string }[];
+  _metadata?: { uid?: string };
+  items?: {
+    $?: any;
+    _metadata?: { uid?: string };
+    layout?: string | null;
+    image?: File | null;
+    alt?: string;
+    entry_text3?: string;
+  }[];
+}
+
+export interface EmailChangeRequestAlertBox {
+  $?: any;
+  _metadata?: { uid?: string };
+  common?: {
+    $?: any;
+    div_id?: string;
+    border_color?: string;
+    bg_color?: string;
+    txt_color?: string;
+    link_color?: string;
+    link_hover_color?: string;
+  };
+  content?: {
+    $?: any;
+    msg?: string;
+  };
+  image?: {
+    $?: any;
+    imagewidth?: string;
+  };
+}
+
+export interface EmailChangeRequestLink {
+  title?: string;
+  href?: string;
+}
+
+export interface EmailChangeRequestLoginResetBlock {
+  $?: any;
+  _metadata?: { uid?: string };
+  atviloginbutton?: string;
+  loginbutton?: string;
+  carbutton?: string;
+  atvipageurl?: EmailChangeRequestLink;
+  fpapageurl?: EmailChangeRequestLink;
+  fpapagenoaccessurl?: EmailChangeRequestLink;
+  carpageurl?: EmailChangeRequestLink;
+}
+
+export interface AppBannerBlock {
+  $?: any;
+  _metadata?: { uid?: string };
+  app_banner?: {
+    $?: any;
+    banner?: File | null;
+    icon?: File | null;
+    header?: string;
+  };
+}
+
+export interface AppContainerBlock {
+  $?: any;
+  _metadata?: { uid?: string };
+  title?: string;
 }
 
 export interface SupportArticleAccordionsBlock {
@@ -420,7 +484,13 @@ export interface AtviHtmlBlock {
 }
 
 export type Block =
+  | {app_container: AppContainerBlock}
   | { alert_bar: AlertBarBlock }
+  | { support_article_text: BasicArticleTextimageEntryBlock }
+  | { alert_box: EmailChangeRequestAlertBox }
+  | { log_in_reset: EmailChangeRequestLoginResetBlock }
+  | { app_banner: AppBannerBlock }
+  | { app_container: AppContainerBlock }
   | { accountrecovery_details: AccountRecoveryDetails }
   | { cf_carousel: CfCarouselBlock }
   | { cf_six_modules: CfSixModulesBlock }

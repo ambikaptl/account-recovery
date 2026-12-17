@@ -5,6 +5,8 @@ import { PageShell } from "@/components/layout/PageShell";
 import { ArticleLayout } from "@/components/blocks/ArticleLayout/ArticleLayout";
 import { Blocks } from "@/components/blocks/Blocks";
 import AccountRecovery from "@/components/blocks/AccountRecovery/AccountRecovery";
+//import { EmailChangeRequest } from "@/components/blocks/ECR/EmailChangeRequest";
+//import emailChangeRequestFallback from "@/components/blocks/ECR/aem_main_page-ECR_entries.json";
 import accountRecoveryFallback from "@/components/blocks/AccountRecovery/accountrecovery_details.json";
 import { getAccountRecoveryDetails } from "@/lib/contentstack";
 import { getSiteContext } from "@/lib/locale";
@@ -39,10 +41,11 @@ async function load({ params, searchParams }: Props) {
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
-  const { page, accountRecovery } = await load(props);
+  const { url, page, accountRecovery } = await load(props);
   if (accountRecovery) {
     return { title: { absolute: accountRecovery.title ?? "Account Recovery" } };
   }
+  //if (url === "/email-change" && !page) return { title: { absolute: "Email Change Request" } };
   return pageMetadata(page, "Activision Support");
 }
 
@@ -50,7 +53,10 @@ export default async function SitePage(props: Props) {
   const { url, ctx, type, page, accountRecovery } = await load(props);
 
   if (accountRecovery) return <AccountRecovery data={accountRecovery} />;
-  if (!type || !page) notFound();
+  // if (page?.url === "/email-change") return <EmailChangeRequest ctx={ctx} page={page} />;
+  // if (url === "/email-change" && !page)
+  //   return <EmailChangeRequest ctx={ctx} page={emailChangeRequestFallback as Page} />;
+   if (!type || !page) notFound();
   const { Template, body } = TEMPLATES[type];
   return (
     <PageShell ctx={ctx} page={page} pathname={url} body={body}>

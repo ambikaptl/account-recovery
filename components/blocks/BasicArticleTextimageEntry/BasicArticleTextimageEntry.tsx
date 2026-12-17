@@ -7,7 +7,7 @@ export function BasicArticleTextimageEntry({ block }: { block: BasicArticleTexti
   return (
     <div>
       {(block.items ?? []).map((item, i) => (
-        <div key={i} className={item.layout ?? ""}>
+        <div key={i} className={item.layout ?? ""} data-entry-uid={item._metadata?.uid}>
           <div className="basic-entry">
             {item.image ? (
               <div className="img-entry">

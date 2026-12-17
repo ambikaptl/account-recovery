@@ -23,22 +23,42 @@ import { PrivacyRequest } from "./PrivacyRequest/PrivacyRequest";
 import { SingleArticleList } from "./SingleArticleList/SingleArticleList";
 import { WebSurvey } from "./WebSurvey/WebSurvey";
 import AccountRecovery from "./AccountRecovery/AccountRecovery";
+import {AppBanner} from "./AppBanner/AppBanner";
+///import {EmailChangeRequest} from "./ECR/EmailChangeRequest";
+
+import { AlertBox } from "./AlertBox/AlertBox";
+import { SupportArticleText } from "./SupportArticleText/SupportArticleText";
+import { AppContainer } from "./AppContainer/app-container";
+import { LoginReset, type LoginResetChildren } from "./LogInReset/LoginReset";
+
+type BlockRenderOptions = {
+  loginResetChildren?: LoginResetChildren;
+  alertClassName?: string;
+};
 
 function Component({
   ctx,
   page,
   block,
   dropdown,
- 
+  loginResetChildren,
+  alertClassName,
 }: {
   ctx: RequestContext;
   page: Page;
   block: Block;
   dropdown?: ViewDropdownBlock;
- 
+  loginResetChildren?: LoginResetChildren;
+  alertClassName?: string;
 }) {
+
+  if ("app_banner" in block) return <AppBanner block={block.app_banner} />;
+  if ("support_article_text" in block) return <SupportArticleText block={block.support_article_text} ctx={ctx} />;
+  if ("alert_box" in block) return <AlertBox block={block.alert_box} ctx={ctx} className={alertClassName} />;
+  if ("log_in_reset" in block) return <LoginReset block={block.log_in_reset} ctx={ctx} children={loginResetChildren} />;
   if ("alert_bar" in block) return <AlertBar ctx={ctx} block={block.alert_bar} />;
   if ("accountrecovery_details" in block) return <AccountRecovery data={block.accountrecovery_details} />;
+  //if ("emailchangerequest" in block) return <EmailChangeRequest data={block.emailchangerequest} />;
   if ("cf_carousel" in block) return <CfCarousel ctx={ctx} block={block.cf_carousel} />;
   if ("cf_six_modules" in block) return <CfSixModules ctx={ctx} block={block.cf_six_modules} />;
   if ("maintenance_alert" in block) return <MaintenanceAlert ctx={ctx} block={block.maintenance_alert} />;
@@ -71,9 +91,80 @@ function Component({
 export async function Blocks({ ctx, page }: { ctx: RequestContext; page: Page }) {
   const blocks = page.responsivegrid ?? [];
   const dropdown = blocks.find((b): b is { view_dropdown: ViewDropdownBlock } => "view_dropdown" in b)?.view_dropdown;
-  return blocks.map((block, i) => (
-    <div key={i} {...page.$?.[`responsivegrid__${i}`]}>
-      <Component ctx={ctx} page={page} block={block} dropdown={dropdown} />
+  const renderBlock = (block: Block, index: number, options: BlockRenderOptions = {}) => (
+    <div key={index} {...page.$?.[`responsivegrid__${index}`]}>
+      <Component
+        ctx={ctx}
+        page={page}
+        block={block}
+        dropdown={dropdown}
+        loginResetChildren={options.loginResetChildren}
+        alertClassName={options.alertClassName}
+      />
     </div>
-  ));
+  );
+  const containerIndex = blocks.findIndex((block) => "app_container" in block);
+
+  if (containerIndex >= 0) {
+    const container = blocks[containerIndex];
+    if (!("app_container" in container)) return null;
+
+    const loginResetIndex = blocks.findIndex((block) => "log_in_reset" in block);
+    const movedChildIndexes = new Set<number>();
+    let atviTextIndex = -1;
+    let atviAlertIndex = -1;
+    const trailingTextIndexes: number[] = [];
+
+    // The ECR entry stores LoginReset's child content as adjacent responsive-grid siblings.
+    if (loginResetIndex >= 0) {
+      for (let index = 0; index < loginResetIndex; index++) {
+        if ("support_article_text" in blocks[index]) atviTextIndex = index;
+        if ("alert_box" in blocks[index]) atviAlertIndex = index;
+      }
+      for (let index = loginResetIndex + 1; index < blocks.length; index++) {
+        if ("support_article_text" in blocks[index]) trailingTextIndexes.push(index);
+      }
+    }
+
+    const carTextIndex = trailingTextIndexes[0] ?? -1;
+    const fpaTextIndex = trailingTextIndexes[1] ?? -1;
+    for (const index of [atviTextIndex, atviAlertIndex, carTextIndex, fpaTextIndex]) {
+      if (index >= 0) movedChildIndexes.add(index);
+    }
+
+    const loginResetChildren: LoginResetChildren = {
+      atvi: [
+        atviTextIndex >= 0 ? renderBlock(blocks[atviTextIndex], atviTextIndex) : null,
+        atviAlertIndex >= 0
+          ? renderBlock(blocks[atviAlertIndex], atviAlertIndex, { alertClassName: "login-reset-alert" })
+          : null,
+      ],
+      fpa: fpaTextIndex >= 0 ? renderBlock(blocks[fpaTextIndex], fpaTextIndex) : null,
+      car: carTextIndex >= 0 ? renderBlock(blocks[carTextIndex], carTextIndex) : null,
+    };
+
+    return (
+      <>
+        {blocks.map((block, index) => ("app_banner" in block ? renderBlock(block, index) : null))}
+        <AppContainer block={container.app_container} lang={ctx.locale}>
+          {blocks.map((block, index) => {
+            if (
+              "app_banner" in block ||
+              "app_container" in block ||
+              movedChildIndexes.has(index)
+            ) {
+              return null;
+            }
+            return renderBlock(
+              block,
+              index,
+              index === loginResetIndex ? { loginResetChildren } : undefined,
+            );
+          })}
+        </AppContainer>
+      </>
+    );
+  }
+
+  return blocks.map(renderBlock);
 }

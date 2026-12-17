@@ -1,0 +1,77 @@
+.new-sso-login, 
+ .new-sso-signUp, 
+ .sign-up-link, 
+ .log-in-link{ 
+ display: none; 
+ }
+
+.app-container { 
+ background: #FFFFFF;
+
+ .wc-content{ 
+ margin: 0 auto; 
+ max-width: 1000px; 
+ padding: 0 0 100px; 
+ font-size: 18px;
+
+ h2, h3 { 
+ font-weight: 600; 
+ }
+
+ a{ 
+ text-decoration: underline;
+
+ i{ 
+ text-decoration: underline; 
+ }
+
+ }
+
+ .basic-entry{ 
+margin: 50px 0 0; 
+ }
+
+ ul, ol {
+ list-style: inherit;
+ padding-inline-start: 40px; 
+ }
+
+ }
+
+ .parsys { 
+ font-size: 18px; 
+ margin-bottom: 8px; 
+ margin: 40px; 
+ text-align: center; 
+}
+
+ @media(max-width: 360px) { 
+ width: 95%; 
+ display: flex; 
+ justify-content: center; 
+ }
+
+}
+
+@media (max-width: 1280px) { 
+ .app-container .wc-content { 
+ max-width: 960px; 
+ } 
+ }
+
+@media (max-width: 991px) { 
+ .app-container .wc-content { 
+ width: 750px; 
+ padding: 0 25px 100px; 
+ } 
+ } 
+ @media (max-width: 768px) { 
+ .app-container .wc-content { 
+ width: 100%;
+
+ ul, ol {
+ list-style: inherit;
+ padding-inline-start: 20px; 
+ } 
+ } 
+ }

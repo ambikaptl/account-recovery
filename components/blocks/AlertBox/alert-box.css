@@ -1,0 +1,38 @@
+.smb{ 
+ border-width: 2px; 
+ border-style: solid; 
+ border-radius: 5px; 
+ padding:20px 20px 10px 20px; 
+ border-color: #E56A00; 
+ background-color: #C4E5FE; 
+ color: #000000; 
+ color: var(--txt-color);
+
+ a{ 
+ color: #0862AF; 
+ font-weight: bold; 
+ } 
+ img{ 
+width: var(--image-width); 
+ } 
+ .rte-wrapper p > img:first-child { 
+ float: left; 
+ margin: 0 1rem 0.5rem 0; 
+ }
+
+ .rte-wrapper p::after { 
+ content: ""; 
+ display: block; 
+ clear: both; 
+ } 
+ p{ 
+margin:0; 
+ } 
+ }
+
+.sprt-faq .sprt-faq-inner .answer .smb img{ 
+width: var(--image-width); 
+ flex: 0 0 auto; 
+ display: block; 
+ margin-right: 12px; 
+ }
